@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEENA &amp; CO. • Bilingual Event &amp; Concierge Portfolio (EN / BM)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#560319',
+              dark: '#380110',
+              light: '#740825'
+            },
+            olive: {
+              DEFAULT: '#4B5320',
+              dark: '#363C17',
+              light: '#626C2B'
+            },
+            cream: {
+              DEFAULT: '#FAF5EE',
+              card: '#FFFDF9',
+              border: '#E6DCCF'
+            },
+            pinkbrand: {
+              blush: '#F4C2C2',
+              soft: '#FADADD',
+              rose: '#D87A8A',
+              deep: '#B04A5E'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF5EE;
+      color: #B04A5E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .editorial-shadow {
+      box-shadow: 0 18px 40px -15px rgba(86, 3, 25, 0.22);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF5EE; }
+    ::-webkit-scrollbar-thumb { background: #4B5320; border-radius: 9999px; }
+
+    /* Print styling for Quotation & Invoice modal */
+    @media print {
+      body > *:not(#receiptModal) {
+        display: none !important;
+      }
+      #receiptModal {
+        position: static !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #receiptModal > div {
+        box-shadow: none !important;
+        border: 1px solid #560319 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-pinkbrand-blush">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER & INSTANT BILINGUAL TOGGLE (EN | BM)                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-burgundy/95 backdrop-blur-md border-b border-olive/60 text-pinkbrand-blush shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 group">
+        <a href="#intro" class="flex items-center gap-3">
+          <div>
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-pinkbrand-blush leading-tight">
+              LEENA &amp; CO. <span class="font-normal opacity-80">• Event &amp; Concierge Portfolio</span>
+            </h1>
+            <p class="text-[11px] uppercase tracking-widest text-pinkbrand-soft/80" data-i18n="navSubtitle">
+              Based in Selangor, Malaysia • Bilingual EN / BM
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <a href="#intro" class="hover:text-white transition" data-i18n="navIntro">About &amp; Bio</a>
+        <a href="#services" class="hover:text-white transition" data-i18n="navServices">Services &amp; Rates</a>
+        <a href="#booking" class="hover:text-white transition" data-i18n="navBook">Book &amp; Budget Bid</a>
+        <a href="#terms" class="hover:text-white transition" data-i18n="navTerms">T&amp;C + Sign</a>
+        <a href="#settlement" class="hover:text-white transition" data-i18n="navSettlement">Settlement</a>
+      </nav>
+
+      <!-- Instant EN / BM Switcher + Quick CTA -->
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex rounded-full bg-burgundy-dark p-1 border border-pinkbrand-blush/30" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangEN" onclick="setLanguage('en')"
+            class="px-3 py-1 rounded-full text-xs font-bold transition bg-pinkbrand-blush text-burgundy shadow">
+            EN
+          </button>
+          <button type="button" id="btnLangBM" onclick="setLanguage('bm')"
+            class="px-3 py-1 rounded-full text-xs font-bold transition text-pinkbrand-blush hover:text-white">
+            BM
+          </button>
+        </div>
+
+        <a href="#booking"
+          class="px-4 py-2 rounded-full bg-olive hover:bg-olive-light text-pinkbrand-blush text-xs sm:text-sm font-bold border border-pinkbrand-blush/30 transition shadow">
+          <span data-i18n="navCta">Book Weekend</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Navigation Bar -->
+    <div class="lg:hidden bg-burgundy-dark/95 border-t border-olive/40 px-3 py-2 flex items-center justify-around gap-1 text-[11px] font-semibold text-pinkbrand-blush overflow-x-auto">
+      <a href="#intro" class="px-2 py-1 rounded-lg hover:bg-burgundy whitespace-nowrap" data-i18n="navIntroShort">Bio</a>
+      <a href="#services" class="px-2 py-1 rounded-lg hover:bg-burgundy whitespace-nowrap" data-i18n="navServicesShort">Rates (RM50/hr)</a>
+      <a href="#booking" class="px-2 py-1 rounded-lg hover:bg-burgundy whitespace-nowrap" data-i18n="navBookShort">Book &amp; Bid</a>
+      <a href="#terms" class="px-2 py-1 rounded-lg hover:bg-burgundy whitespace-nowrap" data-i18n="navTermsShort">T&amp;C + Sign</a>
+      <a href="#settlement" class="px-2 py-1 rounded-lg hover:bg-burgundy whitespace-nowrap" data-i18n="navSettlementShort">Settlement</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO INTRODUCTION, CATCHY CAPTION & FIRST-PAGE SHOWREEL    -->
+  <!-- ===================================================================== -->
+  <section id="intro" class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left 7 Columns: Bio & Catchy Promise -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-olive text-pinkbrand-blush text-xs font-semibold tracking-wide shadow">
+          <span>✦</span>
+          <span data-i18n="heroLocationBadge">Based in Selangor, Malaysia • Weddings, Corporate, Gala &amp; General Events</span>
+        </div>
+
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-pinkbrand-rose leading-[1.08]">
+          <span data-i18n="heroHeadline">Professional Event Hosting, Floor Flow &amp; Executive Care.</span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-pinkbrand-deep leading-relaxed max-w-2xl" data-i18n="heroBioP1">
+          Welcome to LEENA &amp; CO. — your bilingual (English &amp; Bahasa Melayu) event and concierge partner based in Selangor, Malaysia, serving all types of general events including weddings, corporate summits, gala dinners, product launches, community gatherings, and private milestones.
+        </p>
+
+        <p class="text-sm text-pinkbrand-deep/95 leading-relaxed max-w-2xl bg-cream-card p-4 rounded-2xl border border-cream-border" data-i18n="heroBioP2">
+          An Honest Note From Leena: I am a dedicated newcomer in this industry and am currently in the active process of building my portfolio and brand. To earn your confidence from day one, I have established a proper, professional business setup backed by transparent written Terms &amp; Conditions, signed digital agreements, and clear settlement tracking. You have my word that there will be zero scams or trust issues from my side—unless an unprecedented accident or emergency beyond human control occurs, which is transparently covered in our agreement.
+        </p>
+
+        <!-- Catchy "Merrier Your Event + Build Portfolio + Kita Jaga Kita" Banner -->
+        <div class="rounded-3xl bg-burgundy text-pinkbrand-blush p-5 sm:p-6 border-2 border-olive editorial-shadow">
+          <p class="text-[11px] uppercase tracking-widest text-pinkbrand-soft font-bold mb-1.5" data-i18n="captionEyebrow">
+            LEENA &amp; CO. Honest Promise • Janji Tulus Kami
+          </p>
+          <p class="font-serif italic text-xl sm:text-2xl text-pinkbrand-blush leading-snug" data-i18n="catchyCaption">
+            “Choose me so that I can help merrier your event and you can help me build my portfolio and my brand. No scam because ‘KITA JAGA KITA’.”
+          </p>
+        </div>
+
+        <!-- Key Highlights Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="bg-cream-card rounded-2xl p-3.5 border border-cream-border">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-olive" data-i18n="badge1Label">Availability</p>
+            <p class="text-xs sm:text-sm font-bold text-pinkbrand-rose mt-0.5" data-i18n="badge1Val">Weekends Only (Sat &amp; Sun)</p>
+          </div>
+          <div class="bg-cream-card rounded-2xl p-3.5 border border-cream-border">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-olive" data-i18n="badge2Label">Booking Rule</p>
+            <p class="text-xs sm:text-sm font-bold text-pinkbrand-rose mt-0.5" data-i18n="badge2Val">1 Role/Client • 2-Mo Outside S’gor</p>
+          </div>
+          <div class="bg-cream-card rounded-2xl p-3.5 border border-cream-border">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-olive" data-i18n="badge3Label">Transport</p>
+            <p class="text-xs sm:text-sm font-bold text-pinkbrand-rose mt-0.5" data-i18n="badge3Val">FREE in Klang Valley</p>
+          </div>
+          <div class="bg-cream-card rounded-2xl p-3.5 border border-cream-border">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-olive" data-i18n="badge4Label">Budget Bid</p>
+            <p class="text-xs sm:text-sm font-bold text-pinkbrand-rose mt-0.5" data-i18n="badge4Val">Up to 10% Off (&gt; RM350)</p>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#booking"
+            class="px-6 py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-light text-pinkbrand-blush font-bold text-sm shadow-lg transition">
+            <span data-i18n="heroBtnBook">Book Weekend Slot &amp; Bid</span>
+          </a>
+          <a href="#services"
+            class="px-6 py-3.5 rounded-2xl bg-olive hover:bg-olive-light text-pinkbrand-blush font-bold text-sm shadow-lg transition">
+            <span data-i18n="heroBtnRates">Choose 1 Service (RM50/hr) →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 5 Columns: First-Page Showreel Video + Promo Price Callout -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rounded-3xl bg-burgundy text-pinkbrand-blush p-5 sm:p-6 border-2 border-olive editorial-shadow space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-olive text-pinkbrand-blush text-[11px] font-bold uppercase tracking-wider" data-i18n="firstPageVideoBadge">
+              First-Page Showreel Video
+            </span>
+            <span id="showcaseActiveRoleText" class="text-xs font-bold text-pinkbrand-soft">
+              🎙️ Emcee • RM50/hr (NP RM100/hr)
+            </span>
+          </div>
+
+          <!-- Interactive First-Page Video Frame -->
+          <div class="rounded-2xl bg-burgundy-dark border border-pinkbrand-blush/25 p-5 space-y-4">
+            <div class="flex items-center justify-between text-[11px] font-mono text-pinkbrand-soft/90">
+              <span id="reelSceneCounter">SCENE 1 / 3 • 00:00 – 00:15</span>
+              <span id="reelTimeLabel">00:00 / 00:45</span>
+            </div>
+
+            <div class="py-4 px-3 rounded-xl bg-burgundy/60 border border-pinkbrand-blush/15 text-center space-y-2">
+              <div class="w-12 h-12 mx-auto rounded-full bg-olive text-pinkbrand-blush flex items-center justify-center text-xl shadow">
+                ▶
+              </div>
+              <h3 id="reelSceneTitle" class="font-serif text-xl sm:text-2xl font-bold text-pinkbrand-blush">
+                Bilingual Stage Hosting &amp; Crowd Warmth
+              </h3>
+              <p id="reelSceneQuote" class="text-xs sm:text-sm italic text-pinkbrand-soft leading-relaxed">
+                “Hadirin yang dihormati &amp; honoured guests — welcome to a memorable celebration hosted by LEENA &amp; CO.”
+              </p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 rounded-full bg-burgundy overflow-hidden border border-pinkbrand-blush/20">
+              <div id="reelProgressBar" class="h-full bg-pinkbrand-blush transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="toggleHeroVideoPlay()"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-pinkbrand-blush hover:bg-white text-burgundy font-bold text-xs transition shadow">
+                <span id="heroPlayBtnLabel">Play Showreel</span>
+              </button>
+              <button type="button" onclick="cycleHeroVideoScene()"
+                class="py-2.5 px-4 rounded-xl bg-olive hover:bg-olive-light text-pinkbrand-blush font-bold text-xs transition border border-pinkbrand-blush/25">
+                <span data-i18n="nextClipBtn">Next Scene ↻</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Introductory Rate Highlight Box -->
+          <div class="rounded-2xl bg-olive/30 border border-pinkbrand-blush/25 p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-bold text-pinkbrand-soft" data-i18n="introRateEyebrow">
+                Introductory Promo • Each Service NP RM100/hr
+              </p>
+              <p class="text-xs text-pinkbrand-blush/90 mt-0.5" data-i18n="introRateNote">
+                Promo due will be told • 1 service/client per event • Bid up to 10% off if price &gt; RM350
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs line-through opacity-75 block">RM100/hr</span>
+              <span class="font-serif text-3xl font-bold text-pinkbrand-blush">RM50<span class="text-xs font-sans">/hr</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: FOUR SERVICES & ROLES (ONE SERVICE PER CLIENT)             -->
+  <!-- ===================================================================== -->
+  <section id="services" class="py-14 sm:py-18 bg-cream-card border-y border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <span class="inline-block px-4 py-1 rounded-full bg-olive text-pinkbrand-blush text-xs font-bold uppercase tracking-wider mb-2.5" data-i18n="servicesEyebrow">
+          4 Roles Only • Choose 1 Service Per Client &amp; Event • NP RM100/hr Each
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pinkbrand-rose" data-i18n="servicesTitle">
+          Services &amp; Roles — One Service Per Client
+        </h2>
+        <p class="text-xs sm:text-sm text-pinkbrand-deep/90 mt-2 leading-relaxed" data-i18n="servicesDesc">
+          Each of the 4 services has a Normal Price (NP) of RM100/hr slashed to RM50/hr introductory rate (promo due will be told). A client can choose only ONE service/role per event/booking, and Day-Personal Assistant is strictly for corporate &amp; executive use (not wedding days).
+        </p>
+      </div>
+
+      <!-- Active Role Quick Bar -->
+      <div class="mb-7 p-4 rounded-2xl bg-cream border border-olive/30 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-burgundy" data-i18n="quickRoleBarLabel">Active Service Choice (1 Per Client):</span>
+          <span id="activeServicePill" class="px-3 py-1 rounded-full bg-burgundy text-pinkbrand-blush text-xs font-bold">
+            🎙️ Emcee (07:00 – 23:59 • Every 0.5 hr) • NP RM100/hr → RM50/hr
+          </span>
+        </div>
+        <a href="#dedicatedServiceBox"
+          class="text-xs font-bold text-olive hover:text-burgundy underline transition" data-i18n="proceedToBookingBtn">
+          Continue With Selected Service →
+        </a>
+      </div>
+
+      <!-- 4 Service Cards Grid -->
+      <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically by renderServices() -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: WEEKEND BOOKING, 30-MIN TIMING, VENUE & BUDGET BID FORM    -->
+  <!-- ===================================================================== -->
+  <section id="booking" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-burgundy text-pinkbrand-blush text-xs font-bold uppercase tracking-wider mb-2.5" data-i18n="bookEyebrow">
+          Weekends Only • 1 Service Per Client • NP RM100/hr → RM50/hr
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pinkbrand-rose" data-i18n="bookTitle">
+          Weekend Booking &amp; Budget Bid Calculator
+        </h2>
+        <p class="text-xs sm:text-sm text-pinkbrand-deep/90 mt-2 leading-relaxed" data-i18n="bookSubtitle">
+          Choose one dedicated service per client &amp; event (NP RM100/hr slashed to RM50/hr), pick a Saturday or Sunday date, set your 30-minute time window, verify your venue state, district &amp; postcode (outside Selangor requires 2 months advance booking), place a Budget Bid up to 10% off if price exceeds RM350, and sign the bilingual T&amp;C to receive your Quotation, Invoice &amp; WhatsApp dispatch.
+        </p>
+      </div>
+
+      <form id="bookingForm" class="grid lg:grid-cols-12 gap-8 items-start" novalidate>
+        <!-- LEFT 7 COLUMNS: STEPS 1 TO 5 -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- STEP 1: CHOOSE ONE DEDICATED SERVICE -->
+          <div id="dedicatedServiceBox" class="bg-cream rounded-3xl p-6 sm:p-7 border border-cream-border editorial-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-burgundy text-pinkbrand-blush font-serif font-bold flex items-center justify-center text-sm">1</span>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-pinkbrand-rose" data-i18n="step1Title">Choose One Dedicated Service</h3>
+                  <p class="text-xs text-olive font-medium" data-i18n="step1Sub">One client can only choose one service/role per event • NP RM100/hr → Intro RM50/hr</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-olive text-pinkbrand-blush text-[11px] font-bold" data-i18n="singleRoleBadge">
+                1 Role / Client • NP RM100/hr
+              </span>
+            </div>
+
+            <div id="serviceCheckboxes" class="grid sm:grid-cols-2 gap-3.5">
+              <!-- Populated by renderServiceCheckboxes() -->
+            </div>
+
+            <div id="dayPaCorporateNote" class="hidden mt-4 p-3.5 rounded-2xl bg-burgundy text-pinkbrand-blush text-xs font-medium"></div>
+          </div>
+
+          <!-- STEP 2: WEEKEND DATE & 30-MINUTE TIMING -->
+          <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-cream-border editorial-shadow">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-8 rounded-full bg-burgundy text-pinkbrand-blush font-serif font-bold flex items-center justify-center text-sm">2</span>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-pinkbrand-rose" data-i18n="step2Title">Weekend Date &amp; 30-Minute Timing</h3>
+                <p id="roleTimingSub" class="text-xs text-olive font-medium">
+                  Active Role (Emcee): 07:00 – 23:59 • Emcee/Floor Manager from 07:00; Assistants from 00:00
+                </p>
+              </div>
+            </div>
+
+            <!-- Quick Weekend Date Pills -->
+            <div class="mb-4">
+              <p class="text-xs font-bold text-pinkbrand-deep mb-2" data-i18n="quickWeekendLabel">Quick-Pick Upcoming Weekends (Sat / Sun):</p>
+              <div id="upcomingWeekendPills" class="flex flex-wrap gap-2">
+                <!-- Populated by renderUpcomingWeekendPills() -->
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label for="eventDate" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelDate">
+                  Event Date (Sat/Sun Only)
+                </label>
+                <input type="date" id="eventDate" value="2026-12-19"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy" />
+              </div>
+
+              <div>
+                <label for="startTime" id="labelStartTime" class="block text-xs font-bold text-pinkbrand-deep mb-1.5">
+                  Start Time (07:00 – 23:30)
+                </label>
+                <select id="startTime"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy">
+                </select>
+              </div>
+
+              <div>
+                <label for="durationHours" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelDuration">
+                  Duration (Every 0.5 hr)
+                </label>
+                <select id="durationHours"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy">
+                </select>
+              </div>
+            </div>
+
+            <div id="roleTimeNotice" class="hidden mt-3 p-3 rounded-xl bg-olive text-pinkbrand-blush text-xs font-medium"></div>
+
+            <div id="weekendAlert" class="hidden mt-3 p-3 rounded-xl bg-burgundy text-pinkbrand-blush text-xs font-medium flex items-center justify-between gap-2">
+              <span id="weekendAlertText"></span>
+            </div>
+
+            <div id="advanceNoticeAlert" class="hidden mt-3 p-3 rounded-xl bg-burgundy text-pinkbrand-blush text-xs font-semibold">
+              <span id="advanceNoticeText"></span>
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-2xl bg-olive/10 border border-olive/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-olive" data-i18n="selectedWindowLabel">Confirmed Time Window:</span>
+              <span id="timeWindowDisplay" class="font-bold text-pinkbrand-rose text-sm">Sat, 19 Dec 2026 • 09:00 – 13:00 (4.0 hrs)</span>
+            </div>
+          </div>
+
+          <!-- STEP 3: VENUE STATE, DISTRICT & POSTCODE AUTO-DETECTION + BUDGET BID -->
+          <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-cream-border editorial-shadow space-y-6">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-full bg-burgundy text-pinkbrand-blush font-serif font-bold flex items-center justify-center text-sm">3</span>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-pinkbrand-rose" data-i18n="step3Title">Venue Location &amp; Client Budget Bid</h3>
+                  <p class="text-xs text-olive font-medium" data-i18n="step3Sub">Select State, District &amp; Postcode to auto-verify Klang Valley free transport &amp; 2-month outside-Selangor rule</p>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4 mb-4">
+                <div>
+                  <label for="venueState" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelState">
+                    State / Negeri *
+                  </label>
+                  <select id="venueState"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy">
+                  </select>
+                </div>
+
+                <div>
+                  <label for="venueDistrict" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelDistrict">
+                    District / Daerah *
+                  </label>
+                  <select id="venueDistrict"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy">
+                  </select>
+                </div>
+
+                <div>
+                  <label for="venuePostcode" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelPostcode">
+                    Postcode / Poskod (5-Digit) *
+                  </label>
+                  <input type="text" id="venuePostcode" inputmode="numeric" maxlength="5" pattern="\d{5}" value="47100" placeholder="e.g., 47100 / 50450"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm font-bold tracking-wider focus:outline-none focus:ring-2 focus:ring-burgundy" />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="eventVenue" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelVenue">
+                  Venue Name / Hall / Office Address *
+                </label>
+                <input type="text" id="eventVenue" required placeholder="e.g., Menara Axiata Ballroom / Glasshouse at Seputeh / Dewan Seri Cempaka"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm focus:outline-none focus:ring-2 focus:ring-burgundy" />
+              </div>
+
+              <!-- Live Klang Valley Detection Badge -->
+              <div id="kvStatusBanner" class="p-4 rounded-2xl bg-olive text-pinkbrand-blush border border-pinkbrand-blush/35 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <p id="kvStatusTitle" class="text-xs sm:text-sm font-bold uppercase tracking-wide">
+                    ✓ KLANG VALLEY VERIFIED — FREE TRANSPORT (RM0)
+                  </p>
+                  <p id="kvStatusDetail" class="text-xs text-pinkbrand-soft/90">
+                    Selangor • Petaling • Postcode 47100 qualifies for complimentary Klang Valley transport.
+                  </p>
+                </div>
+                <span id="kvStatusPill" class="px-3 py-1 rounded-full bg-pinkbrand-blush text-burgundy text-xs font-bold shrink-0">
+                  RM0 Transport
+                </span>
+              </div>
+
+              <div id="postcodeMismatchNotice" class="hidden mt-2.5 p-3 rounded-xl bg-burgundy text-pinkbrand-blush text-xs font-medium"></div>
+            </div>
+
+            <!-- CLIENT BUDGET BID WIDGET (ONLY FOR PRICE ABOVE RM350 & UP TO 10% OFF) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-olive/10 border border-olive/35 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-burgundy" data-i18n="bidTitle">
+                  Client Budget Bid (Price Above RM350 Only • Up to 10% Off)
+                </span>
+                <span id="bidPercentBadge" class="px-2.5 py-0.5 rounded-full bg-burgundy text-pinkbrand-blush text-xs font-bold">
+                  No Bid (RM0.00 Off)
+                </span>
+              </div>
+              <p class="text-xs text-pinkbrand-deep/90" data-i18n="bidDesc">
+                A budget bid is available ONLY when the calculated event price is above RM350.00, and you can bid up to a maximum of 10% off the calculated price.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-4 items-center pt-1">
+                <div>
+                  <label for="clientStatedBudget" class="block text-xs font-bold text-pinkbrand-deep mb-1" data-i18n="statedBudgetLabel">
+                    Your Target / Stated Budget (RM):
+                  </label>
+                  <input type="number" id="clientStatedBudget" min="0" step="1" placeholder="e.g., 360"
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-olive/40 text-pinkbrand-deep font-bold text-sm focus:outline-none focus:ring-2 focus:ring-burgundy" />
+                </div>
+
+                <div>
+                  <label for="bidCustomTotal" class="block text-xs font-bold text-pinkbrand-deep mb-1" data-i18n="bidInputLabel">
+                    Proposed Bid Discount (Up to 10% Off):
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-burgundy shrink-0" data-i18n="bidDeductPrefix">- RM</span>
+                    <input type="number" id="bidCustomTotal" min="0" step="0.50" value="0.00" disabled
+                      class="w-full px-3.5 py-2 rounded-xl bg-white border border-burgundy/40 text-burgundy font-bold text-sm disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-burgundy" />
+                  </div>
+                </div>
+              </div>
+              <p id="bidCapNotice" class="hidden text-xs font-semibold text-burgundy bg-pinkbrand-blush/50 px-3 py-1.5 rounded-lg"></p>
+            </div>
+          </div>
+
+          <!-- STEP 4: CLIENT CONTACT & EVENT DETAILS -->
+          <div class="bg-cream rounded-3xl p-6 sm:p-7 border border-cream-border editorial-shadow">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-8 rounded-full bg-burgundy text-pinkbrand-blush font-serif font-bold flex items-center justify-center text-sm">4</span>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-pinkbrand-rose" data-i18n="step4Title">Client &amp; Event Details</h3>
+                <p class="text-xs text-olive font-medium" data-i18n="step4Sub">Used for your Quotation, Invoice, WhatsApp payment reminder &amp; agreement receipt</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelClientName">Full Name / Company Name *</label>
+                <input type="text" id="clientName" required placeholder="e.g., Aina Sofea / Apex Corp Sdn Bhd"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm focus:outline-none focus:ring-2 focus:ring-burgundy" />
+              </div>
+
+              <div>
+                <label for="clientWhatsapp" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelWhatsapp">WhatsApp Number *</label>
+                <input type="tel" id="clientWhatsapp" required placeholder="e.g., 012-345 6789"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm focus:outline-none focus:ring-2 focus:ring-burgundy" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="eventType" class="block text-xs font-bold text-pinkbrand-deep mb-1.5" data-i18n="labelEventType">Event Category &amp; Notes *</label>
+                <input type="text" id="eventType" placeholder="e.g., Corporate Product Launch / Gala Dinner / Wedding Reception / Private Celebration"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-olive/35 text-pinkbrand-deep text-sm focus:outline-none focus:ring-2 focus:ring-burgundy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: BILINGUAL TERMS & CONDITIONS + SIGNATURE PAD -->
+          <div id="terms" class="bg-cream rounded-3xl p-6 sm:p-7 border-2 border-burgundy/25 editorial-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-burgundy text-pinkbrand-blush font-serif font-bold flex items-center justify-center text-sm">5</span>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-pinkbrand-rose" data-i18n="step5Title">Terms &amp; Conditions + Signature</h3>
+                  <p class="text-xs text-olive font-medium" data-i18n="step5Sub">Read &amp; sign below (English &amp; Bahasa Melayu)</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-burgundy text-pinkbrand-blush text-[11px] font-bold uppercase tracking-wider">
+                LEENA &amp; CO. EN / BM T&amp;C
+              </span>
+            </div>
+
+            <!-- Scrollable Bilingual T&C Document -->
+            <div class="bg-white text-black border-2 border-black/80 rounded-2xl p-4 sm:p-5 h-64 overflow-y-auto text-xs sm:text-sm space-y-3.5 leading-relaxed mb-5 shadow-inner">
+              <div class="border-b border-black/20 pb-2 flex flex-wrap justify-between gap-2">
+                <strong class="uppercase tracking-wider text-xs">TERMS &amp; CONDITIONS / TERMA &amp; SYARAT — LEENA &amp; CO.</strong>
+                <span class="text-[11px] font-mono">4 Roles • 1 Service/Client • Weekends Only</span>
+              </div>
+
+              <div>
+                <strong>1. Scope, Four Dedicated Roles &amp; One-Service Rule / Skop, Empat Peranan &amp; Peraturan Satu Servis:</strong>
+                <p><strong>LEENA &amp; CO.</strong> serves general events (corporate functions, gala dinners, product launches, community events, weddings, and private celebrations) across four dedicated roles: <strong>Emcee</strong> (bilingual EN/BM hosting), <strong>Floor Manager</strong> (stage/AV/vendor flow), <strong>Bride Assistant</strong> (bridal attire, veil &amp; schedule), and <strong>Day-Personal Assistant</strong> (strictly for <strong>corporate, executive &amp; VIP use</strong>; not offered for wedding days). <strong>A client may choose ONLY ONE service/role per event/booking.</strong></p>
+                <p class="text-neutral-700 italic"><strong>LEENA &amp; CO.</strong> berkhidmat untuk pelbagai acara umum (majlis korporat, makan malam gala, pelancaran produk, acara komuniti, perkahwinan dan keraian peribadi) merangkumi empat peranan khusus: <strong>Emcee</strong>, <strong>Pengurus Lantai</strong>, <strong>Pembantu Pengantin</strong>, dan <strong>Pembantu Peribadi Harian</strong> (khusus untuk <strong>kegunaan korporat &amp; eksekutif sahaja</strong>; bukan untuk hari perkahwinan). <strong>Seorang klien hanya boleh memilih SATU perkhidmatan/peranan bagi setiap acara/tempahan.</strong></p>
+              </div>
+
+              <div>
+                <strong>2. Newcomer Transparency &amp; Mutual Integrity ("Kita Jaga Kita") / Ketelusan &amp; Integriti Bersama:</strong>
+                <p>Leena is a committed industry newcomer actively building her portfolio under a formal, professional business setup. <strong>LEENA &amp; CO.</strong> guarantees full honesty and zero scams—unless an unprecedented accident, severe medical emergency, or Force Majeure event occurs beyond human control, in which case deposit protection or rescheduling applies.</p>
+                <p class="text-neutral-700 italic">Leena ialah pendatang baharu yang komited membina portfolio di bawah persediaan perniagaan yang profesional dan teratur. <strong>LEENA &amp; CO.</strong> menjamin kejujuran penuh tanpa sebarang penipuan—melainkan berlaku kemalangan luar jangka, kecemasan perubatan serius, atau Force Majeure di luar kawalan manusia.</p>
+              </div>
+
+              <div>
+                <strong>3. Availability, Role Timing &amp; Rates / Ketersediaan, Waktu Peranan &amp; Kadar:</strong>
+                <p>Available strictly on <strong>Weekends (Saturday &amp; Sunday)</strong> in 30-minute intervals: <strong>Emcee &amp; Floor Manager</strong> operate from <strong>07:00 to 23:59</strong>; <strong>Bride Assistant &amp; Corporate Day-Personal Assistant</strong> operate from <strong>00:00 to 23:59</strong>. Normal Price <s>RM100/hr</s> is slashed to the introductory rate of <strong>RM50/hr</strong> (promo due will be told). Client budget bidding is allowed <strong>ONLY when the calculated event price is above RM350.00, up to a maximum of 10% off</strong>.</p>
+                <p class="text-neutral-700 italic">Tersedia pada <strong>Hujung Minggu (Sabtu &amp; Ahad)</strong> dalam sela 30 minit: <strong>Emcee &amp; Pengurus Lantai</strong> beroperasi dari <strong>07:00 hingga 23:59</strong>; <strong>Pembantu Pengantin &amp; Pembantu Peribadi Harian Korporat</strong> beroperasi dari <strong>00:00 hingga 23:59</strong>. Harga Biasa <s>RM100/jam</s> dipotong kepada <strong>RM50/jam</strong> (tempoh sah promo akan dimaklumkan). Tawar bajet klien <strong>HANYA dibenarkan apabila harga acara terkira melebihi RM350.00, sehingga maksimum 10% diskaun</strong>.</p>
+              </div>
+
+              <div>
+                <strong>4. Coverage Area, 2-Month Advance Rule &amp; Klang Valley Transport / Kawasan Liputan, Tempahan Awal 2 Bulan &amp; Lembah Klang:</strong>
+                <p>Based in Selangor, Malaysia. <strong>Transportation is FREE (RM0) within Klang Valley</strong> (verified by State, District &amp; Postcode across W.P. Kuala Lumpur, W.P. Putrajaya, and Selangor Klang Valley districts: Petaling, Hulu Langat, Klang, Gombak &amp; Sepang). Bookings for venues <strong>outside Selangor require at least 2 months advance booking</strong>, and travel/lodging outside Klang Valley applies as stated.</p>
+                <p class="text-neutral-700 italic">Berpangkalan di Selangor, Malaysia. <strong>Pengangkutan adalah PERCUMA (RM0) di dalam Lembah Klang</strong> (disahkan melalui Negeri, Daerah &amp; Poskod merangkumi W.P. Kuala Lumpur, W.P. Putrajaya, serta daerah Lembah Klang di Selangor: Petaling, Hulu Langat, Klang, Gombak &amp; Sepang). Tempahan lokasi <strong>di luar Selangor memerlukan sekurang-kurangnya 2 bulan tempahan awal</strong>.</p>
+              </div>
+
+              <div>
+                <strong>5. 30% Deposit, Full Balance Clearance &amp; Deposit Refund Timeline / Deposit 30%, Penyelesaian Baki &amp; Tempoh Pemulangan:</strong>
+                <p>A <strong>30% deposit</strong> locks your weekend slot. An automated WhatsApp reminder is generated so the remaining <strong>70% balance</strong> is cleared <strong>before the event date</strong>; if unsettled on the event date, attendance is automatically cancelled. Deposit refund rules: (a) <strong>&gt;14 days before event</strong>: 50% of deposit refundable or 100% transferable to one new weekend date; (b) <strong>7–14 days before event</strong>: 25% of deposit refundable; (c) <strong>Within 7 days of event</strong>: non-refundable due to blocked weekend scheduling.</p>
+                <p class="text-neutral-700 italic"><strong>Deposit 30%</strong> mengunci slot hujung minggu anda. Peringatan WhatsApp automatik dijana supaya <strong>baki 70%</strong> dijelaskan <strong>sebelum tarikh acara</strong>; jika tidak dijelaskan pada tarikh acara, kehadiran dibatalkan secara automatik. Pemulangan deposit: (a) <strong>&gt;14 hari sebelum acara</strong>: 50% deposit dipulangkan atau 100% dipindahkan ke satu tarikh hujung minggu baharu; (b) <strong>7–14 hari sebelum acara</strong>: 25% deposit dipulangkan; (c) <strong>Dalam tempoh 7 hari</strong>: tidak dipulangkan.</p>
+              </div>
+            </div>
+
+            <!-- Agreement Checkbox -->
+            <label class="flex items-start gap-3 cursor-pointer mb-5">
+              <input type="checkbox" id="acceptTerms" class="mt-1 w-4 h-4 rounded border-olive text-burgundy focus:ring-burgundy" />
+              <span class="text-xs sm:text-sm font-semibold text-pinkbrand-deep" data-i18n="acceptTermsLabel">
+                I have read and agree to the LEENA &amp; CO. Bilingual Terms &amp; Conditions (including 1 service/client per event, 30% deposit, balance clearance before the event, and deposit refund timelines).
+              </span>
+            </label>
+
+            <!-- DIGITAL SIGNATURE PAD -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold uppercase tracking-wider text-black" data-i18n="sigPadLabel">
+                  Client Signature (Sign Below) *
+                </label>
+                <button type="button" onclick="clearSignaturePad()"
+                  class="px-3 py-1 rounded-lg bg-black text-white text-xs font-bold hover:bg-neutral-800 transition">
+                  <span data-i18n="sigClearBtn">Clear Signature</span>
+                </button>
+              </div>
+              <div class="w-full h-40 rounded-2xl border-2 border-black bg-white overflow-hidden relative">
+                <canvas id="signatureCanvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+              </div>
+              <p id="sigStatusText" class="text-xs font-semibold text-olive" data-i18n="sigStatusEmpty">
+                Draw your signature above using mouse or finger.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 5 COLUMNS: STICKY AUTO-COST CALCULATION & WHATSAPP REMINDER -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-burgundy text-pinkbrand-blush rounded-3xl p-6 sm:p-7 border-2 border-olive editorial-shadow space-y-5">
+            <div class="border-b border-pinkbrand-blush/20 pb-4">
+              <p class="text-[11px] uppercase tracking-widest text-pinkbrand-soft/80 font-bold" data-i18n="summaryEyebrow">
+                Live Cost &amp; Payment Breakdown
+              </p>
+              <h3 class="font-serif text-3xl font-bold text-pinkbrand-blush mt-0.5" data-i18n="summaryTitle">
+                Reservation Ledger
+              </h3>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex justify-between gap-2">
+                <span class="opacity-80" data-i18n="sumRolesLabel">Selected Service (1/Client):</span>
+                <span id="sumRolesVal" class="font-bold text-right">Emcee</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-80" data-i18n="sumScheduleLabel">Weekend Slot:</span>
+                <span id="sumScheduleVal" class="font-bold text-right">Sat, 19 Dec 2026 • 09:00–13:00 (4.0h)</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-80" data-i18n="sumLocationLabel">Venue Area:</span>
+                <span id="sumLocationVal" class="font-semibold text-right">Petaling, Selangor (47100)</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-80" data-i18n="sumNormalRateLabel">Normal Rate (NP RM100/hr):</span>
+                <span id="sumNormalRateVal" class="line-through opacity-70">RM400.00</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-80" data-i18n="sumIntroRateLabel">Introductory Promo (RM50/hr):</span>
+                <span id="sumIntroRateVal" class="font-bold">RM200.00</span>
+              </div>
+              <div class="flex justify-between gap-2 text-pinkbrand-soft">
+                <span data-i18n="sumBidDiscountLabel">Client Budget Bid Discount:</span>
+                <span id="sumBidDiscountVal" class="font-bold">- RM0.00 (Max 10% &gt; RM350)</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="opacity-80" data-i18n="sumTransportLabel">Transportation:</span>
+                <span id="sumTransportVal" class="font-bold text-right">FREE (Klang Valley • RM0)</span>
+              </div>
+            </div>
+
+            <!-- Grand Total -->
+            <div class="bg-burgundy-dark rounded-2xl p-4 border border-pinkbrand-blush/25">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs uppercase tracking-wider font-bold text-pinkbrand-soft" data-i18n="sumTotalLabel">
+                  Total Agreed Fee
+                </span>
+                <span id="sumTotalVal" class="font-serif text-4xl font-bold text-pinkbrand-blush">RM200.00</span>
+              </div>
+            </div>
+
+            <!-- 30% Deposit & 70% Balance Split Box -->
+            <div class="bg-olive rounded-2xl p-4 border border-pinkbrand-blush/35 space-y-2.5">
+              <div class="flex justify-between items-center text-sm">
+                <span class="font-bold" data-i18n="sumDepoLabel">30% Deposit to Lock Slot:</span>
+                <span id="sumDepoVal" class="font-serif text-2xl font-bold">RM60.00</span>
+              </div>
+              <div class="flex justify-between items-center text-xs opacity-95 border-t border-pinkbrand-blush/20 pt-2">
+                <span data-i18n="sumBalanceLabel">70% Balance (Clear Before Event):</span>
+                <span id="sumBalanceVal" class="font-bold text-sm">RM140.00</span>
+              </div>
+              <p class="text-[11px] text-pinkbrand-soft/90 leading-relaxed pt-1" data-i18n="sumWhatsappNote">
+                📲 Submitting generates your Quotation &amp; Invoice plus an automatic WhatsApp dispatch &amp; balance reminder to +60 12-648 1206.
+              </p>
+            </div>
+
+            <div id="formErrorBox" class="hidden p-3.5 rounded-xl bg-pinkbrand-blush text-burgundy text-xs font-bold"></div>
+
+            <button type="submit"
+              class="w-full py-4 px-6 rounded-2xl bg-pinkbrand-blush hover:bg-white text-burgundy font-bold text-sm sm:text-base transition shadow-xl flex items-center justify-center gap-2">
+              <span>✍️</span>
+              <span data-i18n="submitBtnText">Sign &amp; Generate Quotation, Invoice &amp; WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: CLIENT SETTLEMENT & ATTENDANCE TRACKER                     -->
+  <!-- ===================================================================== -->
+  <section id="settlement" class="py-14 sm:py-18 bg-cream border-t border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-4 py-1 rounded-full bg-burgundy text-pinkbrand-blush text-xs font-bold uppercase tracking-wider mb-2" data-i18n="settleEyebrow">
+            Balance Enforcement • Auto-Cancellation Policy
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pinkbrand-rose" data-i18n="settleTitle">
+            Settlement &amp; Attendance Tracker
+          </h2>
+          <p class="text-xs sm:text-sm text-pinkbrand-deep/90 mt-1 max-w-2xl" data-i18n="settleSubtitle">
+            Track 30% deposit and 70% balance settlements. Per Clause 5 of LEENA &amp; CO.’s T&amp;C, if full settlement is not completed on or before the event date, attendance is automatically cancelled.
+          </p>
+        </div>
+        <button type="button" onclick="simulateEventDateCheck()"
+          class="px-4 py-2.5 rounded-full bg-olive hover:bg-olive-light text-pinkbrand-blush text-xs font-bold shadow transition">
+          <span data-i18n="simCheckBtn">⚡ Simulate Event Date Settlement Check</span>
+        </button>
+      </div>
+
+      <div id="settlementList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-burgundy-dark text-pinkbrand-blush/85 py-10 border-t border-olive">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-serif text-lg font-bold text-pinkbrand-blush">LEENA &amp; CO. • Event &amp; Concierge Portfolio</p>
+        <p class="mt-0.5" data-i18n="footerTagline">Emcee • Floor Manager • Bride Assistant • Corporate Day-Personal Assistant | Selangor, Malaysia</p>
+      </div>
+      <p class="text-center sm:text-right font-medium text-pinkbrand-soft" data-i18n="footerQuote">
+        “No scam because ‘KITA JAGA KITA’.” — Weekends Only • 1 Service Per Client
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FORMAL QUOTATION & INVOICE + SIGNED T&C + WHATSAPP DISPATCH    -->
+  <!-- ===================================================================== -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="printableDocCard" class="bg-cream text-pinkbrand-deep rounded-3xl max-w-3xl w-full p-6 sm:p-8 border-2 border-olive editorial-shadow my-8 space-y-6">
+      <!-- Top Document Header -->
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-burgundy/20 pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-olive text-pinkbrand-blush text-[11px] font-bold uppercase tracking-wider" data-i18n="recBadge">
+              OFFICIAL QUOTATION &amp; INVOICE • T&amp;C SIGNED
+            </span>
+            <span id="recIssueDate" class="text-xs font-semibold text-olive"></span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy mt-2" data-i18n="recTitle">
+            LEENA &amp; CO. — Quotation &amp; Invoice
+          </h3>
+          <p class="text-[11px] font-semibold text-burgundy/80 mt-0.5" data-i18n="invBasedIn">
+            Based in Selangor, Malaysia • Bilingual Event &amp; Concierge Services
+          </p>
+          <p id="recRefCode" class="text-xs font-mono text-olive font-bold mt-1"></p>
+        </div>
+        <button type="button" onclick="closeReceiptModal()" class="no-print w-9 h-9 rounded-full bg-burgundy text-pinkbrand-blush font-bold shrink-0 hover:bg-burgundy-light transition">✕</button>
+      </div>
+
+      <!-- Client & Event Metadata Grid -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-cream-border text-xs space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-burgundy border-b border-cream-border pb-1 mb-1.5">
+            <span data-i18n="invClientBlockTitle">Billed To / Client Details</span>
+          </p>
+          <p><strong data-i18n="recClient">Client:</strong> <span id="recClientVal"></span></p>
+          <p><strong data-i18n="recEventCat">Event Category:</strong> <span id="recEventVal"></span></p>
+          <p><strong data-i18n="recWhere">Venue &amp; Area:</strong> <span id="recWhereVal"></span></p>
+          <p><strong data-i18n="recTransport">Transport Status:</strong> <span id="recTransportVal" class="font-semibold text-olive"></span></p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-cream-border text-xs space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-burgundy border-b border-cream-border pb-1 mb-1.5">
+            <span data-i18n="invScheduleBlockTitle">Service &amp; Schedule</span>
+          </p>
+          <p><strong data-i18n="recRoles">Service (1/Client):</strong> <span id="recRolesVal" class="font-bold text-burgundy"></span></p>
+          <p><strong data-i18n="recWhen">Weekend Slot:</strong> <span id="recWhenVal"></span></p>
+          <p><strong data-i18n="recBalanceDueDate">Balance Due By:</strong> <span id="recBalanceDueVal" class="font-bold text-burgundy"></span></p>
+          <p><strong data-i18n="recPolicyNote">Attendance Rule:</strong> <span id="recAutoCancelVal">Unsettled on event date = auto-cancelled</span></p>
+        </div>
+      </div>
+
+      <!-- Itemized Quotation & Invoice Table -->
+      <div class="bg-white rounded-2xl border border-cream-border overflow-hidden">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-burgundy text-pinkbrand-blush">
+              <th class="py-3 px-4 font-bold" data-i18n="tblItem">Description</th>
+              <th class="py-3 px-4 font-bold text-right" data-i18n="tblAmount">Amount (MYR)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cream-border">
+            <tr>
+              <td class="py-2.5 px-4 text-neutral-600" id="invNormalRowLabel">Normal Rate Subtotal (4.0h × NP RM100/hr)</td>
+              <td class="py-2.5 px-4 text-right line-through text-neutral-500" id="invNormalRowVal">RM400.00</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-semibold" id="invPromoRowLabel">Introductory Promo Subtotal (4.0h × RM50/hr • Promo due will be told)</td>
+              <td class="py-2.5 px-4 text-right font-bold" id="invPromoRowVal">RM200.00</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 text-olive font-medium" id="invBidRowLabel">Client Budget Bid Reduction (Up to 10% Off • Price &gt; RM350)</td>
+              <td class="py-2.5 px-4 text-right text-olive font-semibold" id="invBidRowVal">- RM0.00</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4" id="invTransportRowLabel">Transportation (Klang Valley)</td>
+              <td class="py-2.5 px-4 text-right font-semibold" id="invTransportRowVal">RM0.00 (FREE)</td>
+            </tr>
+            <tr class="bg-cream font-bold text-burgundy text-sm sm:text-base">
+              <td class="py-3 px-4" data-i18n="recTotal">Total Agreed Quotation &amp; Invoice Amount</td>
+              <td class="py-3 px-4 text-right font-serif text-xl" id="recTotalVal">RM200.00</td>
+            </tr>
+            <tr class="bg-olive/10 text-olive font-bold">
+              <td class="py-2.5 px-4" data-i18n="recDepo">30% Deposit (Due Now to Lock Slot)</td>
+              <td class="py-2.5 px-4 text-right" id="recDepoVal">RM60.00</td>
+            </tr>
+            <tr class="text-pinkbrand-deep font-semibold">
+              <td class="py-2.5 px-4" data-i18n="recBal">70% Remaining Balance (Clear Before Event Date)</td>
+              <td class="py-2.5 px-4 text-right font-bold" id="recBalVal">RM140.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Signed T&C Confirmation & Signature Block -->
+      <div class="grid sm:grid-cols-12 gap-4 items-stretch">
+        <div class="sm:col-span-7 bg-white rounded-2xl p-4 border border-cream-border text-xs space-y-2">
+          <p class="font-bold uppercase tracking-wider text-burgundy text-[11px]" data-i18n="recTcSummaryTitle">
+            Signed Bilingual Terms &amp; Conditions Summary (T&amp;C)
+          </p>
+          <p class="leading-relaxed text-pinkbrand-deep/95" id="recTcSummaryBody">
+            1. One service/role per client &amp; event (Day-PA strictly corporate/executive, not wedding days). 2. Weekends only; outside Selangor requires 2 months advance booking. 3. 30% deposit locks the slot; automated WhatsApp reminder issued to clear the 70% balance before the event date (unsettled balance on event date automatically cancels attendance). 4. Deposit refund &amp; rescheduling follow the signed T&amp;C schedule. 5. Honest newcomer portfolio build under professional setup — “Kita Jaga Kita”.
+          </p>
+        </div>
+
+        <div class="sm:col-span-5 bg-white rounded-2xl p-4 border-2 border-black flex flex-col justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-black" data-i18n="recSigLabel">Signed Client Signature:</span>
+          <img id="recSigImg" alt="Client Signature" class="w-full h-24 object-contain my-2" />
+          <span id="recSigMeta" class="text-[10px] text-neutral-700 font-medium">LEENA &amp; CO. T&amp;C Accepted • Kita Jaga Kita</span>
+        </div>
+      </div>
+
+      <!-- Download/Print + WhatsApp Dispatch (Quotation + Invoice + T&C) -->
+      <div class="no-print bg-olive/10 border border-olive/35 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-olive uppercase tracking-wider" data-i18n="waBoxTitle">
+            📲 WhatsApp Dispatch: Quotation, Invoice &amp; Signed T&amp;C (+60 12-648 1206)
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="downloadOrPrintInvoice()"
+              class="px-3.5 py-1.5 rounded-lg bg-burgundy text-pinkbrand-blush text-xs font-bold hover:bg-burgundy-light transition shadow">
+              <span data-i18n="downloadPrintBtn">⬇ Download / Print Quotation &amp; Invoice</span>
+            </button>
+            <button type="button" onclick="copyWhatsappMessage()"
+              class="px-3.5 py-1.5 rounded-lg bg-olive text-pinkbrand-blush text-xs font-bold hover:bg-olive-dark transition">
+              <span id="copyBtnLabel" data-i18n="copyWaBtn">Copy Text</span>
+            </button>
+          </div>
+        </div>
+        <textarea id="waMessagePreview" rows="8" readonly
+          class="w-full rounded-xl bg-white border border-olive/30 p-3 text-xs text-neutral-800 font-mono focus:outline-none"></textarea>
+
+        <div class="flex flex-wrap gap-3">
+          <a id="waDirectLink" href="https://wa.me/60126481206" target="_blank" rel="noopener noreferrer"
+            class="flex-1 text-center py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-light text-pinkbrand-blush font-bold text-xs sm:text-sm transition shadow">
+            <span data-i18n="openWaBtn">Send Quotation, Invoice &amp; T&amp;C on WhatsApp (60126481206) →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 0. CORE DATA DEFINITIONS (LOCATIONS, SERVICES & FIRST-PAGE SHOWREEL)
+    // =========================================================================
+    const malaysiaLocations = {
+      Selangor: {
+        districts: [
+          'Petaling',
+          'Hulu Langat',
+          'Klang',
+          'Gombak',
+          'Sepang',
+          'Kuala Langat',
+          'Kuala Selangor',
+          'Hulu Selangor',
+          'Sabak Bernam'
+        ],
+        kvDistricts: ['Petaling', 'Hulu Langat', 'Klang', 'Gombak', 'Sepang'],
+        defaultPostcode: '47100',
+        postcodeRanges: [
+          [40000, 48300],
+          [63000, 63300],
+          [68000, 68100]
+        ]
+      },
+      'W.P. Kuala Lumpur': {
+        districts: ['Kuala Lumpur'],
+        kvDistricts: 'ALL',
+        defaultPostcode: '50450',
+        postcodeRanges: [[50000, 60000]]
+      },
+      'W.P. Putrajaya': {
+        districts: ['Putrajaya'],
+        kvDistricts: 'ALL',
+        defaultPostcode: '62000',
+        postcodeRanges: [[62000, 62988]]
+      },
+      Johor: {
+        districts: ['Johor Bahru', 'Iskandar Puteri', 'Kulai', 'Batu Pahat', 'Muar', 'Kluang'],
+        kvDistricts: [],
+        defaultPostcode: '80000',
+        postcodeRanges: [[79000, 86900]]
+      },
+      'Pulau Pinang': {
+        districts: ['George Town', 'Bayangan Lepas / Barat Daya', 'Seberang Perai Utara', 'Seberang Perai Tengah', 'Seberang Perai Selatan'],
+        kvDistricts: [],
+        defaultPostcode: '10000',
+        postcodeRanges: [[10000, 14400]]
+      },
+      Perak: {
+        districts: ['Ipoh (Kinta)', 'Manjung', 'Taiping (Larut Matang)', 'Kuala Kangsar', 'Teluk Intan'],
+        kvDistricts: [],
+        defaultPostcode: '30000',
+        postcodeRanges: [[30000, 36810]]
+      },
+      'Negeri Sembilan': {
+        districts: ['Seremban', 'Port Dickson', 'Nilai', 'Rembau', 'Tampin'],
+        kvDistricts: [],
+        defaultPostcode: '70000',
+        postcodeRanges: [[70000, 73500]]
+      },
+      Melaka: {
+        districts: ['Melaka Tengah', 'Alor Gajah', 'Jasin'],
+        kvDistricts: [],
+        defaultPostcode: '75000',
+        postcodeRanges: [[75000, 78300]]
+      },
+      Pahang: {
+        districts: ['Kuantan', 'Bentong', 'Temerloh', 'Cameron Highlands', 'Pekan'],
+        kvDistricts: [],
+        defaultPostcode: '25000',
+        postcodeRanges: [[25000, 28800]]
+      },
+      Kedah: {
+        districts: ['Alor Setar (Kota Setar)', 'Sungai Petani (Kuala Muda)', 'Langkawi', 'Kulim'],
+        kvDistricts: [],
+        defaultPostcode: '05000',
+        postcodeRanges: [[05000, 09810]]
+      },
+      Kelantan: {
+        districts: ['Kota Bharu', 'Pasir Mas', 'Tanah Merah', 'Machang'],
+        kvDistricts: [],
+        defaultPostcode: '15000',
+        postcodeRanges: [[15000, 18500]]
+      },
+      Terengganu: {
+        districts: ['Kuala Terengganu', 'Kemaman', 'Dungun', 'Besut'],
+        kvDistricts: [],
+        defaultPostcode: '20000',
+        postcodeRanges: [[20000, 24300]]
+      },
+      Perlis: {
+        districts: ['Kangar', 'Arau', 'Padang Besar'],
+        kvDistricts: [],
+        defaultPostcode: '01000',
+        postcodeRanges: [[01000, 02600]]
+      },
+      Sabah: {
+        districts: ['Kota Kinabalu', 'Sandakan', 'Tawau', 'Lahad Datu'],
+        kvDistricts: [],
+        defaultPostcode: '88000',
+        postcodeRanges: [[88000, 91309]]
+      },
+      Sarawak: {
+        districts: ['Kuching', 'Miri', 'Sibu', 'Bintulu'],
+        kvDistricts: [],
+        defaultPostcode: '93000',
+        postcodeRanges: [[93000, 98859]]
+      },
+      'W.P. Labuan': {
+        districts: ['Victoria / Labuan'],
+        kvDistricts: [],
+        defaultPostcode: '87000',
+        postcodeRanges: [[87000, 87033]]
+      }
+    };
+
+    const servicesData = [
+      {
+        id: 'emcee',
+        icon: '🎙️',
+        minStartMins: 7 * 60,
+        enTitle: 'Emcee',
+        bmTitle: 'Pengacara Majlis',
+        enHoursBadge: '07:00 – 23:59 • Every 0.5 hr',
+        bmHoursBadge: '07:00 – 23:59 • Setiap 0.5 jam',
+        enDesc: 'Engaging bilingual hosting (English & Bahasa Melayu) for weddings, corporate functions, gala dinners, launches, and community events.',
+        bmDesc: 'Pengacaraan dwibahasa (Bahasa Melayu & Inggeris) yang bertenaga untuk majlis perkahwinan, korporat, gala, pelancaran dan komuniti.',
+        enBullets: [
+          'Smooth cue-to-cue programme & VIP flow',
+          'Warm, lively crowd engagement in EN & BM',
+          'Slashed from NP RM100/hr to RM50/hr intro rate'
+        ],
+        bmBullets: [
+          'Aliran atur cara & tertib VIP yang lancar',
+          'Interaksi mesra & meriah dalam BM & EN',
+          'Dipotong dari NP RM100/jam ke kadar promo RM50/jam'
+        ]
+      },
+      {
+        id: 'floor_manager',
+        icon: '📋',
+        minStartMins: 7 * 60,
+        enTitle: 'Floor Manager',
+        bmTitle: 'Pengurus Lantai',
+        enHoursBadge: '07:00 – 23:59 • Every 0.5 hr',
+        bmHoursBadge: '07:00 – 23:59 • Setiap 0.5 jam',
+        enDesc: 'Behind-the-scenes timeline, stage cue, AV/technical check, and vendor coordination so the event runs seamlessly.',
+        bmDesc: 'Penyelarasan jadual belakang pentas, isyarat pentas, semakan AV/teknikal dan vendor agar acara berjalan teratur.',
+        enBullets: [
+          'Keeps programme timing & stage cues on track',
+          'Aligns emcee, performers, AV & caterers',
+          'Slashed from NP RM100/hr to RM50/hr intro rate'
+        ],
+        bmBullets: [
+          'Menjaga ketepatan masa & isyarat pentas',
+          'Menyelaras pengacara, persembahan, AV & katering',
+          'Dipotong dari NP RM100/jam ke kadar promo RM50/jam'
+        ]
+      },
+      {
+        id: 'bride_assistant',
+        icon: '👰',
+        minStartMins: 0,
+        enTitle: 'Bride Assistant',
+        bmTitle: 'Pembantu Pengantin',
+        enHoursBadge: '00:00 – 23:59 • Every 0.5 hr',
+        bmHoursBadge: '00:00 – 23:59 • Setiap 0.5 jam',
+        enDesc: 'Dedicated dressing, veil/train care, touch-up reminders, and schedule support from early morning prep to reception.',
+        bmDesc: 'Bantuan persalinan, penjagaan veil/ekor busana, peringatan sentuhan akhir dan jadual dari persiapan awal hingga majlis.',
+        enBullets: [
+          'Early-hour call times supported from 00:00',
+          'Attire neatness, hydration & comfort checks',
+          'Slashed from NP RM100/hr to RM50/hr intro rate'
+        ],
+        bmBullets: [
+          'Menyokong waktu panggilan awal dari 00:00',
+          'Semakan kekemasan busana, air & keselesaan',
+          'Dipotong dari NP RM100/jam ke kadar promo RM50/jam'
+        ]
+      },
+      {
+        id: 'day_pa',
+        icon: '💼',
+        minStartMins: 0,
+        enTitle: 'Day-Personal Assistant',
+        bmTitle: 'Pembantu Peribadi Harian',
+        enHoursBadge: '00:00 – 23:59 • Corporate / Executive Only',
+        bmHoursBadge: '00:00 – 23:59 • Korporat / Eksekutif Sahaja',
+        enDesc: 'Strictly for corporate, executive, and VIP use (not wedding days): itinerary tracking, guest/speaker coordination, and errands.',
+        bmDesc: 'Khusus untuk kegunaan korporat, eksekutif & VIP sahaja (bukan hari perkahwinan): jadual, koordinasi tetamu/penceramah & urusan.',
+        enBullets: [
+          'Corporate & executive day-of support only',
+          'Punctual schedule, document & VIP coordination',
+          'Slashed from NP RM100/hr to RM50/hr intro rate'
+        ],
+        bmBullets: [
+          'Sokongan harian korporat & eksekutif sahaja',
+          'Koordinasi jadual, dokumen & VIP yang tepat',
+          'Dipotong dari NP RM100/jam ke kadar promo RM50/jam'
+        ]
+      }
+    ];
+
+    const heroVideoScenes = [
+      {
+        counter: 'SCENE 1 / 3 • 00:00 – 00:15',
+        titleEn: 'Bilingual Stage Hosting & Crowd Warmth',
+        titleBm: 'Pengacaraan Dwibahasa & Kemeriahan Majlis',
+        quoteEn: '“Hadirin yang dihormati & honoured guests — welcome to a memorable celebration hosted by LEENA & CO.”',
+        quoteBm: '“Hadirin yang dihormati & tetamu kehormat — selamat datang ke majlis penuh bermakna bersama LEENA & CO.”'
+      },
+      {
+        counter: 'SCENE 2 / 3 • 00:15 – 00:30',
+        titleEn: 'Calm Floor & Stage Coordination',
+        titleBm: 'Kawalan Lantai & Pentas Yang Tenang',
+        quoteEn: '“Cue checked, VIPs seated, AV synced — keeping every segment flowing smoothly behind the scenes.”',
+        quoteBm: '“Isyarat disemak, VIP bersedia, AV selaras — memastikan setiap segmen berjalan lancar.”'
+      },
+      {
+        counter: 'SCENE 3 / 3 • 00:30 – 00:45',
+        titleEn: 'Honest Portfolio Build • Kita Jaga Kita',
+        titleBm: 'Membina Portfolio Dengan Jujur • Kita Jaga Kita',
+        quoteEn: '“No scam because ‘KITA JAGA KITA’ — helping merrier your event while building LEENA & CO. professionally.”',
+        quoteBm: '“Tiada scam kerana ‘KITA JAGA KITA’ — memeriahkan majlis anda sambil membina jenama LEENA & CO.”'
+      }
+    ];
+
+    let heroSceneIndex = 0;
+    let heroElapsedSec = 0;
+    let heroReelTimer = null;
+
+    function renderHeroVideoScene() {
+      const scene = heroVideoScenes[heroSceneIndex] || heroVideoScenes[0];
+      const counterEl = document.getElementById('reelSceneCounter');
+      const titleEl = document.getElementById('reelSceneTitle');
+      const quoteEl = document.getElementById('reelSceneQuote');
+      const progressEl = document.getElementById('reelProgressBar');
+      const timeEl = document.getElementById('reelTimeLabel');
+
+      if (counterEl) counterEl.textContent = scene.counter;
+      if (titleEl) titleEl.textContent = currentLang === 'en' ? scene.titleEn : scene.titleBm;
+      if (quoteEl) quoteEl.textContent = currentLang === 'en' ? scene.quoteEn : scene.quoteBm;
+
+      const totalSec = 45;
+      const clamped = Math.min(totalSec, Math.max(0, heroElapsedSec));
+      if (progressEl) progressEl.style.width = `${(clamped / totalSec) * 100}%`;
+      if (timeEl) {
+        const curStr = `00:${String(clamped).padStart(2, '0')}`;
+        timeEl.textContent = `${curStr} / 00:45`;
+      }
+    }
+
+    function updateHeroPlayUi(isPlaying) {
+      const btnLabel = document.getElementById('heroPlayBtnLabel');
+      if (btnLabel) {
+        const dict = i18n[currentLang] || i18n.en;
+        btnLabel.textContent = isPlaying ? dict.pauseVideoBtn : dict.playVideoBtn;
+      }
+    }
+
+    function toggleHeroVideoPlay() {
+      if (heroReelTimer) {
+        clearInterval(heroReelTimer);
+        heroReelTimer = null;
+        updateHeroPlayUi(false);
+        return;
+      }
+      updateHeroPlayUi(true);
+      heroReelTimer = setInterval(() => {
+        heroElapsedSec += 1;
+        if (heroElapsedSec >= 45) {
+          heroElapsedSec = 0;
+          heroSceneIndex = 0;
+        } else {
+          heroSceneIndex = Math.min(heroVideoScenes.length - 1, Math.floor(heroElapsedSec / 15));
+        }
+        renderHeroVideoScene();
+      }, 1000);
+    }
+
+    function cycleHeroVideoScene() {
+      heroSceneIndex = (heroSceneIndex + 1) % heroVideoScenes.length;
+      heroElapsedSec = heroSceneIndex * 15;
+      renderHeroVideoScene();
+      updateHeroPlayUi(Boolean(heroReelTimer));
+    }
+
+    // =========================================================================
+    // 1. BILINGUAL DICTIONARY (ENGLISH & BAHASA MELAYU)
+    // =========================================================================
+    let currentLang = 'en';
+
+    const i18n = {
+      en: {
+        navSubtitle: 'Based in Selangor, Malaysia • Bilingual EN / BM',
+        navIntro: 'About & Bio',
+        navServices: 'Services & Rates',
+        navBook: 'Book & Budget Bid',
+        navTerms: 'T&C + Sign',
+        navSettlement: 'Settlement',
+        navCta: 'Book Weekend',
+        navIntroShort: 'Bio',
+        navServicesShort: 'Rates (RM50/hr)',
+        navBookShort: 'Book & Bid',
+        navTermsShort: 'T&C + Sign',
+        navSettlementShort: 'Settlement',
+        heroLocationBadge: 'Based in Selangor, Malaysia • Weddings, Corporate, Gala & General Events',
+        heroHeadline: 'Professional Event Hosting, Floor Flow & Executive Care.',
+        heroBioP1: 'Welcome to LEENA & CO. — your bilingual (English & Bahasa Melayu) event and concierge partner based in Selangor, Malaysia, serving all types of general events including weddings, corporate summits, gala dinners, product launches, community gatherings, and private milestones.',
+        heroBioP2: 'An Honest Note From Leena: I am a dedicated newcomer in this industry and am currently in the active process of building my portfolio and brand. To earn your confidence from day one, I have established a proper, professional business setup backed by transparent written Terms & Conditions, signed digital agreements, and clear settlement tracking. You have my word that there will be zero scams or trust issues from my side—unless an unprecedented accident or emergency beyond human control occurs, which is transparently covered in our agreement.',
+        captionEyebrow: 'LEENA & CO. Honest Promise • Janji Tulus Kami',
+        catchyCaption: '“Choose me so that I can help merrier your event and you can help me build my portfolio and my brand. No scam because ‘KITA JAGA KITA’.”',
+        badge1Label: 'Availability',
+        badge1Val: 'Weekends Only (Sat & Sun)',
+        badge2Label: 'Booking Rule',
+        badge2Val: '1 Role/Client • 2-Mo Outside S’gor',
+        badge3Label: 'Transport',
+        badge3Val: 'FREE in Klang Valley',
+        badge4Label: 'Budget Bid',
+        badge4Val: 'Up to 10% Off (> RM350)',
+        heroBtnBook: 'Book Weekend Slot & Bid',
+        heroBtnRates: 'Choose 1 Service (RM50/hr) →',
+        firstPageVideoBadge: 'First-Page Showreel Video',
+        nextClipBtn: 'Next Scene ↻',
+        playVideoBtn: 'Play Showreel',
+        pauseVideoBtn: 'Pause Showreel',
+        introRateEyebrow: 'Introductory Promo • Each Service NP RM100/hr',
+        introRateNote: 'Promo due will be told • 1 service/client per event • Bid up to 10% off if price > RM350',
+        servicesEyebrow: '4 Roles Only • Choose 1 Service Per Client & Event • NP RM100/hr Each',
+        servicesTitle: 'Services & Roles — One Service Per Client',
+        servicesDesc: 'Each of the 4 services has a Normal Price (NP) of RM100/hr slashed to RM50/hr introductory rate (promo due will be told). A client can choose only ONE service/role per event/booking, and Day-Personal Assistant is strictly for corporate & executive use (not wedding days).',
+        quickRoleBarLabel: 'Active Service Choice (1 Per Client):',
+        proceedToBookingBtn: 'Continue With Selected Service →',
+        bookEyebrow: 'Weekends Only • 1 Service Per Client • NP RM100/hr → RM50/hr',
+        bookTitle: 'Weekend Booking & Budget Bid Calculator',
+        bookSubtitle: 'Choose one dedicated service per client & event (NP RM100/hr slashed to RM50/hr), pick a Saturday or Sunday date, set your 30-minute time window, verify your venue state, district & postcode (outside Selangor requires 2 months advance booking), place a Budget Bid up to 10% off if price exceeds RM350, and sign the bilingual T&C to receive your Quotation, Invoice & WhatsApp dispatch.',
+        step1Title: 'Choose One Dedicated Service',
+        step1Sub: 'One client can only choose one service/role per event • NP RM100/hr → Intro RM50/hr',
+        singleRoleBadge: '1 Role / Client • NP RM100/hr',
+        step2Title: 'Weekend Date & 30-Minute Timing',
+        quickWeekendLabel: 'Quick-Pick Upcoming Weekends (Sat / Sun):',
+        labelDate: 'Event Date (Sat/Sun Only)',
+        labelDuration: 'Duration (Every 0.5 hr)',
+        selectedWindowLabel: 'Confirmed Time Window:',
+        step3Title: 'Venue Location & Client Budget Bid',
+        step3Sub: 'Select State, District & Postcode to auto-verify Klang Valley free transport & 2-month outside-Selangor rule',
+        labelState: 'State / Negeri *',
+        labelDistrict: 'District / Daerah *',
+        labelPostcode: 'Postcode / Poskod (5-Digit) *',
+        labelVenue: 'Venue Name / Hall / Office Address *',
+        bidTitle: 'Client Budget Bid (Price Above RM350 Only • Up to 10% Off)',
+        bidDesc: 'A budget bid is available ONLY when the calculated event price is above RM350.00, and you can bid up to a maximum of 10% off the calculated price.',
+        statedBudgetLabel: 'Your Target / Stated Budget (RM):',
+        bidInputLabel: 'Proposed Bid Discount (Up to 10% Off):',
+        bidDeductPrefix: '- RM',
+        step4Title: 'Client & Event Details',
+        step4Sub: 'Used for your Quotation, Invoice, WhatsApp payment reminder & agreement receipt',
+        labelClientName: 'Full Name / Company Name *',
+        labelWhatsapp: 'WhatsApp Number *',
+        labelEventType: 'Event Category & Notes *',
+        step5Title: 'Terms & Conditions + Signature',
+        step5Sub: 'Read & sign below (English & Bahasa Melayu)',
+        acceptTermsLabel: 'I have read and agree to the LEENA & CO. Bilingual Terms & Conditions (including 1 service/client per event, 30% deposit, balance clearance before the event, and deposit refund timelines).',
+        sigPadLabel: 'Client Signature (Sign Below) *',
+        sigClearBtn: 'Clear Signature',
+        sigStatusEmpty: 'Draw your signature above using mouse or finger.',
+        sigStatusSigned: '✓ Signature captured.',
+        summaryEyebrow: 'Live Cost & Payment Breakdown',
+        summaryTitle: 'Reservation Ledger',
+        sumRolesLabel: 'Selected Service (1/Client):',
+        sumScheduleLabel: 'Weekend Slot:',
+        sumLocationLabel: 'Venue Area:',
+        sumNormalRateLabel: 'Normal Rate (NP RM100/hr):',
+        sumIntroRateLabel: 'Introductory Promo (RM50/hr):',
+        sumBidDiscountLabel: 'Client Budget Bid Discount:',
+        sumTransportLabel: 'Transportation:',
+        sumTotalLabel: 'Total Agreed Fee',
+        sumDepoLabel: '30% Deposit to Lock Slot:',
+        sumBalanceLabel: '70% Balance (Clear Before Event):',
+        sumWhatsappNote: '📲 Submitting generates your Quotation & Invoice plus an automatic WhatsApp dispatch & balance reminder to +60 12-648 1206.',
+        submitBtnText: 'Sign & Generate Quotation, Invoice & WhatsApp',
+        settleEyebrow: 'Balance Enforcement • Auto-Cancellation Policy',
+        settleTitle: 'Settlement & Attendance Tracker',
+        settleSubtitle: 'Track 30% deposit and 70% balance settlements. Per Clause 5 of LEENA & CO.’s T&C, if full settlement is not completed on or before the event date, attendance is automatically cancelled.',
+        simCheckBtn: '⚡ Simulate Event Date Settlement Check',
+        footerTagline: 'Emcee • Floor Manager • Bride Assistant • Corporate Day-Personal Assistant | Selangor, Malaysia',
+        footerQuote: '“No scam because ‘KITA JAGA KITA’.” — Weekends Only • 1 Service Per Client',
+        recBadge: 'OFFICIAL QUOTATION & INVOICE • T&C SIGNED',
+        recTitle: 'LEENA & CO. — Quotation & Invoice',
+        invBasedIn: 'Based in Selangor, Malaysia • Bilingual Event & Concierge Services',
+        invClientBlockTitle: 'Billed To / Client Details',
+        invScheduleBlockTitle: 'Service & Schedule',
+        recClient: 'Client:',
+        recEventCat: 'Event Category:',
+        recRoles: 'Service (1/Client):',
+        recWhen: 'Weekend Slot:',
+        recWhere: 'Venue & Area:',
+        recTransport: 'Transport Status:',
+        recBalanceDueDate: 'Balance Due By:',
+        recPolicyNote: 'Attendance Rule:',
+        tblItem: 'Description',
+        tblAmount: 'Amount (MYR)',
+        recTotal: 'Total Agreed Quotation & Invoice Amount',
+        recDepo: '30% Deposit (Due Now to Lock Slot)',
+        recBal: '70% Remaining Balance (Clear Before Event Date)',
+        recTcSummaryTitle: 'Signed Bilingual Terms & Conditions Summary (T&C)',
+        recSigLabel: 'Signed Client Signature:',
+        waBoxTitle: '📲 WhatsApp Dispatch: Quotation, Invoice & Signed T&C (+60 12-648 1206)',
+        downloadPrintBtn: '⬇ Download / Print Quotation & Invoice',
+        copyWaBtn: 'Copy Text',
+        openWaBtn: 'Send Quotation, Invoice & T&C on WhatsApp (60126481206) →'
+      },
+      bm: {
+        navSubtitle: 'Berpangkalan di Selangor, Malaysia • Dwibahasa BM / EN',
+        navIntro: 'Info & Bio',
+        navServices: 'Servis & Kadar',
+        navBook: 'Tempah & Tawar Bajet',
+        navTerms: 'T&S + Tandatangan',
+        navSettlement: 'Rekod Baki',
+        navCta: 'Tempah Hujung Minggu',
+        navIntroShort: 'Bio',
+        navServicesShort: 'Kadar (RM50/j)',
+        navBookShort: 'Tempah & Bid',
+        navTermsShort: 'T&S + Tandatangan',
+        navSettlementShort: 'Rekod Baki',
+        heroLocationBadge: 'Berpangkalan di Selangor, Malaysia • Majlis Perkahwinan, Korporat, Gala & Acara Umum',
+        heroHeadline: 'Pengacaraan Profesional, Aliran Majlis Lancar & Penjagaan Eksekutif.',
+        heroBioP1: 'Selamat datang ke LEENA & CO. — rakan pengurusan acara dan konsierj dwibahasa (Bahasa Melayu & Inggeris) anda yang berpangkalan di Selangor, Malaysia, bersedia berkhidmat untuk pelbagai acara umum termasuk majlis perkahwinan, persidangan korporat, makan malam gala, pelancaran produk, majlis komuniti dan keraian peribadi.',
+        heroBioP2: 'Nota Jujur Daripada Leena: Saya ialah pendatang baharu yang berdedikasi dalam industri ini dan sedang aktif membina portfolio serta jenama saya. Bagi membina keyakinan anda sejak hari pertama, saya telah menyediakan persediaan perniagaan yang profesional dan teratur lengkap dengan Terma & Syarat bertulis yang jelas, perjanjian digital bertandatangan, serta rekod penyelesaian baki. Saya memberi jaminan tiada penipuan atau isu kepercayaan dari pihak saya—melainkan berlaku kemalangan luar jangka atau kecemasan di luar kawalan manusia yang dinyatakan secara telus dalam perjanjian kita.',
+        captionEyebrow: 'Janji Tulus Kami • LEENA & CO. Honest Promise',
+        catchyCaption: '“Pilihlah saya supaya saya dapat memeriahkan lagi majlis anda dan anda pula membantu saya membina portfolio serta jenama saya. Tiada scam kerana ‘KITA JAGA KITA’.”',
+        badge1Label: 'Ketersediaan',
+        badge1Val: 'Hujung Minggu Sahaja (Sabtu & Ahad)',
+        badge2Label: 'Peraturan Tempahan',
+        badge2Val: '1 Peranan/Klien • 2 Bln Luar S’gor',
+        badge3Label: 'Pengangkutan',
+        badge3Val: 'PERCUMA di Lembah Klang',
+        badge4Label: 'Tawar Bajet',
+        badge4Val: 'Sehingga 10% (> RM350)',
+        heroBtnBook: 'Tempah Slot Hujung Minggu & Bid',
+        heroBtnRates: 'Pilih 1 Servis (RM50/j) →',
+        firstPageVideoBadge: 'Video Sorotan Halaman Utama',
+        nextClipBtn: 'Babak Seterusnya ↻',
+        playVideoBtn: 'Mainkan Video',
+        pauseVideoBtn: 'Jeda Video',
+        introRateEyebrow: 'Promo Pengenalan • Setiap Servis NP RM100/jam',
+        introRateNote: 'Tempoh sah promo akan dimaklumkan • 1 servis/klien setiap acara • Bid sehingga 10% jika harga > RM350',
+        servicesEyebrow: '4 Peranan Sahaja • Pilih 1 Servis Setiap Klien & Acara • NP RM100/jam Setiap Satu',
+        servicesTitle: 'Perkhidmatan & Peranan — Satu Servis Setiap Klien',
+        servicesDesc: 'Setiap daripada 4 perkhidmatan mempunyai Harga Biasa (NP) RM100/jam yang dipotong kepada kadar pengenalan RM50/jam (tempoh sah promo akan dimaklumkan). Klien hanya boleh memilih SATU perkhidmatan/peranan bagi setiap acara/tempahan, dan Pembantu Peribadi Harian adalah khusus untuk kegunaan korporat & eksekutif sahaja (bukan hari perkahwinan).',
+        quickRoleBarLabel: 'Pilihan Servis Aktif (1 Setiap Klien):',
+        proceedToBookingBtn: 'Teruskan Dengan Servis Dipilih →',
+        bookEyebrow: 'Hujung Minggu Sahaja • 1 Servis Setiap Klien • NP RM100/jam → RM50/jam',
+        bookTitle: 'Kalkulator Tempahan Hujung Minggu & Tawar Bajet',
+        bookSubtitle: 'Pilih satu servis khusus bagi setiap klien & acara (NP RM100/jam dipotong ke RM50/jam), pilih tarikh Sabtu atau Ahad, tetapkan waktu sela 30 minit, sahkan negeri, daerah & poskod lokasi (luar Selangor memerlukan tempahan awal 2 bulan), tawar bajet sehingga 10% jika harga melebihi RM350, dan tandatangan T&S dwibahasa untuk menjana Sebut Harga, Invois & WhatsApp.',
+        step1Title: 'Pilih Satu Perkhidmatan Khusus',
+        step1Sub: 'Seorang klien hanya boleh memilih satu servis/peranan setiap acara • NP RM100/jam → Promo RM50/jam',
+        singleRoleBadge: '1 Peranan / Klien • NP RM100/jam',
+        step2Title: 'Tarikh Hujung Minggu & Waktu Sela 30 Minit',
+        quickWeekendLabel: 'Pilih Pantas Hujung Minggu Akan Datang (Sab / Aha):',
+        labelDate: 'Tarikh Acara (Sabtu/Ahad Sahaja)',
+        labelDuration: 'Tempoh (Setiap 0.5 jam)',
+        selectedWindowLabel: 'Waktu Disahkan:',
+        step3Title: 'Lokasi Acara & Tawar Bajet Klien',
+        step3Sub: 'Pilih Negeri, Daerah & Poskod untuk semakan automatik pengangkutan percuma Lembah Klang & aturan awal 2 bulan luar Selangor',
+        labelState: 'Negeri *',
+        labelDistrict: 'Daerah *',
+        labelPostcode: 'Poskod (5-Digit) *',
+        labelVenue: 'Nama Lokasi / Dewan / Alamat Pejabat *',
+        bidTitle: 'Tawar Bajet Klien (Harga Melebihi RM350 Sahaja • Sehingga 10%)',
+        bidDesc: 'Tawar bajet HANYA tersedia apabila harga acara terkira melebihi RM350.00, dan anda boleh menawar sehingga maksimum 10% diskaun daripada harga terkira.',
+        statedBudgetLabel: 'Sasaran / Bajet Anda (RM):',
+        bidInputLabel: 'Diskaun Tawar Bajet (Sehingga 10%):',
+        bidDeductPrefix: '- RM',
+        step4Title: 'Butiran Klien & Acara',
+        step4Sub: 'Digunakan untuk Sebut Harga, Invois, peringatan bayaran WhatsApp & resit perjanjian',
+        labelClientName: 'Nama Penuh / Nama Syarikat *',
+        labelWhatsapp: 'Nombor WhatsApp *',
+        labelEventType: 'Kategori Acara & Nota *',
+        step5Title: 'Terma & Syarat + Tandatangan',
+        step5Sub: 'Baca & tandatangan di bawah (Bahasa Melayu & Inggeris)',
+        acceptTermsLabel: 'Saya telah membaca dan bersetuju dengan Terma & Syarat Dwibahasa LEENA & CO. (termasuk 1 servis/klien setiap acara, deposit 30%, penyelesaian baki sebelum acara, dan tempoh pemulangan deposit).',
+        sigPadLabel: 'Tandatangan Klien (Tandatangan Di Bawah) *',
+        sigClearBtn: 'Padam Tandatangan',
+        sigStatusEmpty: 'Lukis tandatangan anda di atas menggunakan tetikus atau jari.',
+        sigStatusSigned: '✓ Tandatangan direkodkan.',
+        summaryEyebrow: 'Pecahan Kos & Bayaran Langsung',
+        summaryTitle: 'Lejar Tempahan',
+        sumRolesLabel: 'Servis Dipilih (1/Klien):',
+        sumScheduleLabel: 'Slot Hujung Minggu:',
+        sumLocationLabel: 'Kawasan Acara:',
+        sumNormalRateLabel: 'Harga Biasa (NP RM100/jam):',
+        sumIntroRateLabel: 'Promo Pengenalan (RM50/jam):',
+        sumBidDiscountLabel: 'Diskaun Tawar Bajet Klien:',
+        sumTransportLabel: 'Pengangkutan:',
+        sumTotalLabel: 'Jumlah Yuran Dipersetujui',
+        sumDepoLabel: 'Deposit 30% Kunci Slot:',
+        sumBalanceLabel: 'Baki 70% (Jelas Sebelum Acara):',
+        sumWhatsappNote: '📲 Penghantaran menjana Sebut Harga & Invois serta draf WhatsApp & peringatan baki automatik ke +60 12-648 1206.',
+        submitBtnText: 'Tandatangan & Jana Sebut Harga, Invois & WhatsApp',
+        settleEyebrow: 'Penguatkuasaan Baki • Polisi Batal Automatik',
+        settleTitle: 'Rekod Penyelesaian & Kehadiran',
+        settleSubtitle: 'Pantau penyelesaian deposit 30% dan baki 70%. Menurut Fasal 5 T&S LEENA & CO., jika bayaran penuh tidak selesai pada atau sebelum tarikh acara, kehadiran dibatalkan secara automatik.',
+        simCheckBtn: '⚡ Simulasi Semakan Baki Pada Tarikh Acara',
+        footerTagline: 'Emcee • Pengurus Lantai • Pembantu Pengantin • Pembantu Peribadi Harian Korporat | Selangor, Malaysia',
+        footerQuote: '“Tiada scam kerana ‘KITA JAGA KITA’.” — Hujung Minggu Sahaja • 1 Servis Setiap Klien',
+        recBadge: 'SEBUT HARGA & INVOIS RASMI • T&S DITANDATANGANI',
+        recTitle: 'LEENA & CO. — Sebut Harga & Invois',
+        invBasedIn: 'Berpangkalan di Selangor, Malaysia • Perkhidmatan Acara & Konsierj Dwibahasa',
+        invClientBlockTitle: 'Bil Kepada / Butiran Klien',
+        invScheduleBlockTitle: 'Perkhidmatan & Jadual',
+        recClient: 'Klien:',
+        recEventCat: 'Kategori Acara:',
+        recRoles: 'Servis (1/Klien):',
+        recWhen: 'Slot Hujung Minggu:',
+        recWhere: 'Lokasi & Kawasan:',
+        recTransport: 'Status Pengangkutan:',
+        recBalanceDueDate: 'Baki Perlu Jelas Sebelum:',
+        recPolicyNote: 'Aturan Kehadiran:',
+        tblItem: 'Butiran',
+        tblAmount: 'Jumlah (MYR)',
+        recTotal: 'Jumlah Sebut Harga & Invois Dipersetujui',
+        recDepo: 'Deposit 30% (Bayar Sekarang Kunci Slot)',
+        recBal: 'Baki 70% (Jelaskan Sebelum Tarikh Acara)',
+        recTcSummaryTitle: 'Ringkasan Terma & Syarat Dwibahasa Ditandatangani (T&S)',
+        recSigLabel: 'Tandatangan Klien Ditandatangani:',
+        waBoxTitle: '📲 Penghantaran WhatsApp: Sebut Harga, Invois & T&S (+60 12-648 1206)',
+        downloadPrintBtn: '⬇ Muat Turun / Cetak Sebut Harga & Invois',
+        copyWaBtn: 'Salin Teks',
+        openWaBtn: 'Hantar Sebut Harga, Invois & T&S di WhatsApp (60126481206) →'
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE & RENDER FUNCTIONS
+    // =========================================================================
+    let selectedServiceId = 'emcee';
+    let hasSigned = false;
+    let isDrawing = false;
+    const INTRO_RATE = 50;
+    const NORMAL_RATE = 100;
+    const MIN_PRICE_FOR_BID = 350.00;
+    const MAX_BID_PERCENT = 0.10;
+
+    const upcomingWeekends = [
+      { date: '2026-12-19', labelEn: 'Sat, 19 Dec', labelBm: 'Sab, 19 Dis' },
+      { date: '2026-12-20', labelEn: 'Sun, 20 Dec', labelBm: 'Aha, 20 Dis' },
+      { date: '2026-12-26', labelEn: 'Sat, 26 Dec', labelBm: 'Sab, 26 Dis' },
+      { date: '2026-12-27', labelEn: 'Sun, 27 Dec', labelBm: 'Aha, 27 Dis' },
+      { date: '2027-02-13', labelEn: 'Sat, 13 Feb (2M+)', labelBm: 'Sab, 13 Feb (2B+)' },
+      { date: '2027-02-14', labelEn: 'Sun, 14 Feb (2M+)', labelBm: 'Aha, 14 Feb (2B+)' }
+    ];
+
+    let settlementRecords = [
+      {
+        ref: 'LEENACO-884120',
+        client: 'Vanguard Tech Sdn Bhd (017-882 3410)',
+        roleEn: 'Floor Manager',
+        roleBm: 'Pengurus Lantai',
+        date: '2026-12-19',
+        window: '09:00–13:00 (4.0h)',
+        total: 200.00,
+        depoPaid: true,
+        balancePaid: false,
+        status: 'DEPOSIT PAID • BALANCE DUE'
+      },
+      {
+        ref: 'LEENACO-901455',
+        client: 'Amirul & Nadia (019-441 9021)',
+        roleEn: 'Emcee',
+        roleBm: 'Pengacara Majlis',
+        date: '2026-12-20',
+        window: '10:00–15:00 (5.0h)',
+        total: 250.00,
+        depoPaid: true,
+        balancePaid: true,
+        status: 'FULLY SETTLED • CONFIRMED'
+      }
+    ];
+
+    function getActiveService() {
+      return servicesData.find(s => s.id === selectedServiceId) || servicesData[0];
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const activeSrv = getActiveService();
+      const showcaseBadge = document.getElementById('showcaseActiveRoleText');
+      if (showcaseBadge) {
+        const activeName = currentLang === 'en' ? activeSrv.enTitle : activeSrv.bmTitle;
+        showcaseBadge.textContent = `${activeSrv.icon} ${activeName} • RM50/hr (NP RM100/hr)`;
+      }
+
+      grid.innerHTML = servicesData.map(srv => {
+        const isChosen = srv.id === selectedServiceId;
+        const title = currentLang === 'en' ? srv.enTitle : srv.bmTitle;
+        const subTitle = currentLang === 'en' ? srv.bmTitle : srv.enTitle;
+        const desc = currentLang === 'en' ? srv.enDesc : srv.bmDesc;
+        const bullets = currentLang === 'en' ? srv.enBullets : srv.bmBullets;
+        const hrsBadge = currentLang === 'en' ? srv.enHoursBadge : srv.bmHoursBadge;
+        const btnText = isChosen
+          ? (currentLang === 'en' ? '✓ Selected (1/1) — Book →' : '✓ Dipilih (1/1) — Tempah →')
+          : (currentLang === 'en' ? 'Choose This Service →' : 'Pilih Servis Ini →');
+
+        return `
+          <div class="rounded-3xl p-6 border-2 editorial-shadow flex flex-col justify-between transition ${
+            isChosen
+              ? 'bg-cream-card border-burgundy ring-2 ring-burgundy/40'
+              : 'bg-cream-card border-cream-border hover:border-burgundy/50'
+          }">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-burgundy text-pinkbrand-blush text-2xl flex items-center justify-center shadow">${srv.icon}</span>
+                <div class="text-right">
+                  <span class="text-xs line-through opacity-60 font-semibold block">NP RM100/hr</span>
+                  <span class="font-serif text-2xl font-bold text-pinkbrand-rose">RM50<span class="text-xs font-sans">/hr</span></span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-olive/15 text-olive text-[10px] font-bold">
+                  ⏰ ${hrsBadge}
+                </span>
+                ${isChosen ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy text-pinkbrand-blush text-[10px] font-bold">${currentLang === 'en' ? 'CHOSEN (1/1)' : 'DIPILIH (1/1)'}</span>` : ''}
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-pinkbrand-rose leading-tight">${title}</h3>
+              <p class="text-xs font-semibold text-olive mb-3">${subTitle}</p>
+              <p class="text-xs text-pinkbrand-deep/90 leading-relaxed mb-4">${desc}</p>
+              <ul class="space-y-1.5 text-xs text-pinkbrand-deep mb-5">
+                ${bullets.map(b => `<li class="flex items-start gap-2"><span class="text-olive font-bold">✓</span><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button type="button" onclick="selectServiceFromCard('${srv.id}')"
+              class="w-full py-2.5 px-4 rounded-xl font-bold text-xs transition ${
+                isChosen
+                  ? 'bg-olive hover:bg-olive-light text-pinkbrand-blush shadow'
+                  : 'bg-burgundy hover:bg-burgundy-light text-pinkbrand-blush'
+              }">
+              ${btnText}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderServiceCheckboxes() {
+      const container = document.getElementById('serviceCheckboxes');
+      const activeSrv = getActiveService();
+      const activePill = document.getElementById('activeServicePill');
+      if (activePill) {
+        const activeTitle = currentLang === 'en' ? activeSrv.enTitle : activeSrv.bmTitle;
+        const activeHours = currentLang === 'en' ? activeSrv.enHoursBadge : activeSrv.bmHoursBadge;
+        activePill.textContent = currentLang === 'en'
+          ? `${activeSrv.icon} ${activeTitle} (${activeHours}) • NP RM100/hr → RM50/hr`
+          : `${activeSrv.icon} ${activeTitle} (${activeHours}) • NP RM100/jam → RM50/jam`;
+      }
+
+      container.innerHTML = servicesData.map(srv => {
+        const isSelected = selectedServiceId === srv.id;
+        const title = currentLang === 'en' ? srv.enTitle : srv.bmTitle;
+        const sub = currentLang === 'en' ? srv.bmTitle : srv.enTitle;
+        const hrs = currentLang === 'en' ? srv.enHoursBadge : srv.bmHoursBadge;
+        const statusLabel = isSelected
+          ? (currentLang === 'en' ? '✓ Chosen (1/1)' : '✓ Dipilih (1/1)')
+          : (currentLang === 'en' ? 'Select (1 Max)' : 'Pilih (1 Maks)');
+        return `
+          <label class="cursor-pointer block">
+            <input type="radio" name="dedicatedService" value="${srv.id}" ${isSelected ? 'checked' : ''} onchange="selectSingleService('${srv.id}')" class="sr-only" />
+            <div class="p-4 rounded-2xl border-2 transition flex items-center justify-between gap-3 ${
+              isSelected
+                ? 'bg-burgundy text-pinkbrand-blush border-olive ring-2 ring-olive shadow-lg'
+                : 'bg-white text-pinkbrand-deep border-olive/30 hover:border-burgundy'
+            }">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${
+                  isSelected ? 'bg-olive text-pinkbrand-blush' : 'bg-cream text-burgundy'
+                }">${srv.icon}</span>
+                <div>
+                  <p class="text-sm font-bold leading-tight">${title}</p>
+                  <p class="text-[11px] opacity-85 mt-0.5">${sub}</p>
+                  <p class="text-[11px] font-semibold mt-0.5 ${isSelected ? 'text-pinkbrand-soft' : 'text-olive'}">${hrs}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  isSelected ? 'bg-pinkbrand-blush text-burgundy' : 'bg-olive/15 text-olive'
+                }">${statusLabel}</span>
+                <div>
+                  <span class="text-[10px] line-through opacity-75 block">NP RM100/hr</span>
+                  <span class="text-xs font-bold">RM50/hr</span>
+                </div>
+              </div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const noteBox = document.getElementById('dayPaCorporateNote');
+      if (selectedServiceId === 'day_pa') {
+        noteBox.textContent = currentLang === 'en'
+          ? '💼 Note: Day-Personal Assistant is strictly for corporate, executive, and VIP functions (not available for wedding days). Only 1 service may be selected per client & event.'
+          : '💼 Nota: Pembantu Peribadi Harian dikhususkan untuk majlis korporat, eksekutif dan VIP sahaja (tidak tersedia untuk hari perkahwinan). Hanya 1 servis dibenarkan bagi setiap klien & acara.';
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
+    }
+
+    function renderUpcomingWeekendPills() {
+      const container = document.getElementById('upcomingWeekendPills');
+      const currentVal = document.getElementById('eventDate').value;
+      container.innerHTML = upcomingWeekends.map(w => {
+        const active = currentVal === w.date;
+        return `
+          <button type="button" onclick="pickWeekendDate('${w.date}')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+              active
+                ? 'bg-olive text-pinkbrand-blush border-olive shadow'
+                : 'bg-white text-pinkbrand-deep border-olive/30 hover:border-olive'
+            }">
+            ${currentLang === 'en' ? w.labelEn : w.labelBm}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function populateStartTimes(showAdjustmentNotice = false) {
+      const service = getActiveService();
+      const minMins = service.minStartMins;
+      const select = document.getElementById('startTime');
+      const prevStart = parseInt(select.value, 10);
+      const noticeBox = document.getElementById('roleTimeNotice');
+
+      let targetStart = !isNaN(prevStart) ? prevStart : (minMins > 0 ? Math.max(minMins, 9 * 60) : 9 * 60);
+      if (targetStart < minMins) {
+        targetStart = minMins;
+        if (showAdjustmentNotice) {
+          const roleName = currentLang === 'en' ? service.enTitle : service.bmTitle;
+          noticeBox.textContent = currentLang === 'en'
+            ? `Start time automatically adjusted to 07:00 (${roleName} hours run from 07:00 to 23:59).`
+            : `Masa mula dilaraskan automatik ke 07:00 (waktu ${roleName} beroperasi dari 07:00 hingga 23:59).`;
+          noticeBox.classList.remove('hidden');
+        }
+      } else if (showAdjustmentNotice) {
+        noticeBox.classList.add('hidden');
+      }
+
+      const startLabel = formatMinutesToHHMM(minMins);
+      document.getElementById('labelStartTime').textContent = currentLang === 'en'
+        ? `Start Time (${startLabel} – 23:30)`
+        : `Masa Mula (${startLabel} – 23:30)`;
+
+      document.getElementById('roleTimingSub').textContent = currentLang === 'en'
+        ? `Active Role (${service.enTitle}): ${startLabel} – 23:59 • Emcee/Floor Manager from 07:00; Assistants from 00:00`
+        : `Peranan Aktif (${service.bmTitle}): ${startLabel} – 23:59 • Emcee/Pengurus Lantai dari 07:00; Pembantu dari 00:00`;
+
+      let html = '';
+      for (let mins = minMins; mins <= 23 * 60 + 30; mins += 30) {
+        const label = formatMinutesToHHMM(mins);
+        html += `<option value="${mins}" ${mins === targetStart ? 'selected' : ''}>${label}</option>`;
+      }
+      select.innerHTML = html;
+    }
+
+    function populateDurations() {
+      const startMins = parseInt(document.getElementById('startTime').value, 10) || getActiveService().minStartMins;
+      const durationSelect = document.getElementById('durationHours');
+      const prevDuration = parseFloat(durationSelect.value) || 4.0;
+      const maxAvailableMins = 1440 - startMins;
+      const maxHours = Math.min(8.0, Math.max(0.5, Math.floor(maxAvailableMins / 30) * 0.5));
+
+      let html = '';
+      for (let h = 0.5; h <= maxHours + 0.001; h += 0.5) {
+        const fixedH = Math.round(h * 10) / 10;
+        const endMins = startMins + fixedH * 60;
+        const endLabel = endMins >= 1440 ? '23:59' : formatMinutesToHHMM(endMins);
+        const hrsText = currentLang === 'en'
+          ? `${fixedH.toFixed(1)} hr${fixedH > 1 ? 's' : ''} (Ends ${endLabel})`
+          : `${fixedH.toFixed(1)} jam (Tamat ${endLabel})`;
+        html += `<option value="${fixedH}">${hrsText}</option>`;
+      }
+      durationSelect.innerHTML = html;
+      durationSelect.value = prevDuration <= maxHours ? String(prevDuration) : String(Math.min(4.0, maxHours));
+    }
+
+    function formatMinutesToHHMM(totalMins) {
+      if (totalMins >= 1440) return '23:59';
+      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const mm = String(totalMins % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    // =========================================================================
+    // 3. VENUE STATE, DISTRICT, POSTCODE & 2-MONTH OUTSIDE-SELANGOR CHECK
+    // =========================================================================
+    function populateStates() {
+      const stateSelect = document.getElementById('venueState');
+      stateSelect.innerHTML = Object.keys(malaysiaLocations).map(st =>
+        `<option value="${st}" ${st === 'Selangor' ? 'selected' : ''}>${st}</option>`
+      ).join('');
+      populateDistricts(true);
+    }
+
+    function populateDistricts(resetPostcode = false) {
+      const state = document.getElementById('venueState').value;
+      const locData = malaysiaLocations[state];
+      const districtSelect = document.getElementById('venueDistrict');
+
+      districtSelect.innerHTML = locData.districts.map(dist =>
+        `<option value="${dist}">${dist}</option>`
+      ).join('');
+
+      if (resetPostcode) {
+        document.getElementById('venuePostcode').value = locData.defaultPostcode;
+      }
+      evaluateKlangValleyStatus();
+      checkOutsideSelangorAdvanceNotice();
+    }
+
+    function isPostcodeInKlangValley(pcNum) {
+      if (isNaN(pcNum)) return false;
+      const kvRanges = [
+        [40000, 43950],
+        [46000, 48300],
+        [50000, 60000],
+        [62000, 62988],
+        [63000, 63300],
+        [68000, 68100]
+      ];
+      return kvRanges.some(([min, max]) => pcNum >= min && pcNum <= max);
+    }
+
+    function checkOutsideSelangorAdvanceNotice() {
+      const state = document.getElementById('venueState').value;
+      const dateStr = document.getElementById('eventDate').value;
+      const alertEl = document.getElementById('advanceNoticeAlert');
+      const textEl = document.getElementById('advanceNoticeText');
+
+      if (state === 'Selangor' || !dateStr) {
+        alertEl.classList.add('hidden');
+        return true;
+      }
+
+      const referenceToday = new Date(2026, 11, 13); // 13 Dec 2026
+      const minTwoMonthsDate = new Date(referenceToday.getFullYear(), referenceToday.getMonth() + 2, referenceToday.getDate()); // 13 Feb 2027
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const chosenDate = new Date(y, m - 1, d);
+
+      if (chosenDate < minTwoMonthsDate) {
+        textEl.textContent = currentLang === 'en'
+          ? '⚠️ Outside Selangor Notice: Bookings outside Selangor require at least 2 months advance booking (earliest eligible date from today is 13 Feb 2027). Please select a date 2+ months ahead or choose a Selangor venue.'
+          : '⚠️ Notis Luar Selangor: Tempahan di luar Selangor memerlukan sekurang-kurangnya 2 bulan tempahan awal (tarikh paling awal dari hari ini ialah 13 Feb 2027). Sila pilih tarikh 2 bulan ke hadapan atau lokasi di Selangor.';
+        alertEl.classList.remove('hidden');
+        return false;
+      }
+
+      alertEl.classList.add('hidden');
+      return true;
+    }
+
+    function evaluateKlangValleyStatus() {
+      const state = document.getElementById('venueState').value;
+      const district = document.getElementById('venueDistrict').value;
+      const rawPc = document.getElementById('venuePostcode').value.replace(/\D/g, '').slice(0, 5);
+      document.getElementById('venuePostcode').value = rawPc;
+
+      const locData = malaysiaLocations[state];
+      const pcNum = rawPc.length === 5 ? parseInt(rawPc, 10) : NaN;
+
+      const isDistrictKV = locData.kvDistricts === 'ALL' || (Array.isArray(locData.kvDistricts) && locData.kvDistricts.includes(district));
+      const isPcValidFormat = rawPc.length === 5;
+      const isPcMatchesState = isPcValidFormat && locData.postcodeRanges.some(([min, max]) => pcNum >= min && pcNum <= max);
+      const isPcKV = isPcValidFormat && isPostcodeInKlangValley(pcNum);
+
+      const isKlangValley = isDistrictKV && (!isPcValidFormat || isPcKV);
+
+      const banner = document.getElementById('kvStatusBanner');
+      const titleEl = document.getElementById('kvStatusTitle');
+      const detailEl = document.getElementById('kvStatusDetail');
+      const pillEl = document.getElementById('kvStatusPill');
+      const mismatchEl = document.getElementById('postcodeMismatchNotice');
+
+      if (isKlangValley) {
+        banner.className = 'p-4 rounded-2xl bg-olive text-pinkbrand-blush border border-pinkbrand-blush/35 flex flex-wrap items-center justify-between gap-3';
+        titleEl.textContent = currentLang === 'en'
+          ? '✓ KLANG VALLEY VERIFIED — FREE TRANSPORT (RM0)'
+          : '✓ LEMBAH KLANG DISAHKAN — PENGANGKUTAN PERCUMA (RM0)';
+        detailEl.textContent = currentLang === 'en'
+          ? `${district}, ${state}${isPcValidFormat ? ' (' + rawPc + ')' : ''} qualifies for complimentary Klang Valley transport.`
+          : `${district}, ${state}${isPcValidFormat ? ' (' + rawPc + ')' : ''} layak mendapat pengangkutan percuma di Lembah Klang.`;
+        pillEl.textContent = currentLang === 'en' ? 'RM0 Transport' : 'Pengangkutan RM0';
+        pillEl.className = 'px-3 py-1 rounded-full bg-pinkbrand-blush text-burgundy text-xs font-bold shrink-0';
+      } else {
+        banner.className = 'p-4 rounded-2xl bg-burgundy text-pinkbrand-blush border border-pinkbrand-blush/35 flex flex-wrap items-center justify-between gap-3';
+        const isSelangorOutskirts = state === 'Selangor';
+        titleEl.textContent = currentLang === 'en'
+          ? (isSelangorOutskirts ? 'OUTSIDE KLANG VALLEY (SELANGOR) — MILEAGE / TOLL APPLIES' : 'OUTSIDE SELANGOR (2-MONTH ADVANCE RULE) — TRAVEL & LODGING APPLIES')
+          : (isSelangorOutskirts ? 'LUAR LEMBAH KLANG (SELANGOR) — CAJ PERBATUAN / TOL DIKENAKAN' : 'LUAR SELANGOR (ATURAN AWAL 2 BULAN) — CAJ PERJALANAN & PENGINAPAN');
+        detailEl.textContent = currentLang === 'en'
+          ? (isSelangorOutskirts
+              ? `${district}, ${state}${isPcValidFormat ? ' (' + rawPc + ')' : ''} is outside Klang Valley. RM0.80/km or toll/fuel claim applies.`
+              : `${district}, ${state}${isPcValidFormat ? ' (' + rawPc + ')' : ''} is outside Selangor (requires 2 months advance booking). Travel & lodging claims follow signed T&C.`)
+          : (isSelangorOutskirts
+              ? `${district}, ${state}${isPcValidFormat ? ' (' + rawPc + ')' : ''} berada di luar Lembah Klang. RM0.80/km atau tuntutan tol/minyak dikenakan.`
+              : `${district}, ${state}${isPcValidFormat ? ' (' + rawPc + ')' : ''} berada di luar Selangor (perlu tempahan awal 2 bulan). Tuntutan perjalanan & penginapan tertakluk kepada T&S.`);
+        pillEl.textContent = isSelangorOutskirts ? 'RM0.80/km / Toll' : '2M+ • Outstation';
+        pillEl.className = 'px-3 py-1 rounded-full bg-olive text-pinkbrand-blush text-xs font-bold shrink-0';
+      }
+
+      if (isPcValidFormat && !isPcMatchesState) {
+        mismatchEl.textContent = currentLang === 'en'
+          ? `Note: Postcode ${rawPc} does not normally match ${state}. Please verify your postcode or state selection.`
+          : `Nota: Poskod ${rawPc} kebiasaannya tidak sepadan dengan negeri ${state}. Sila semak semula poskod atau negeri pilihan anda.`;
+        mismatchEl.classList.remove('hidden');
+      } else {
+        mismatchEl.classList.add('hidden');
+      }
+
+      return { state, district, postcode: rawPc, isKlangValley };
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE HANDLERS & BUDGET BID ENGINE (ABOVE RM350 & UP TO 10% OFF)
+    // =========================================================================
+    function selectSingleService(roleId) {
+      selectedServiceId = roleId;
+      renderServices();
+      renderServiceCheckboxes();
+      populateStartTimes(true);
+      populateDurations();
+      recalculateTotals();
+    }
+
+    function selectServiceFromCard(roleId) {
+      selectSingleService(roleId);
+      const targetEl = document.getElementById('dedicatedServiceBox') || document.getElementById('booking');
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function pickWeekendDate(dateStr) {
+      document.getElementById('eventDate').value = dateStr;
+      validateWeekendDate();
+      checkOutsideSelangorAdvanceNotice();
+      renderUpcomingWeekendPills();
+      recalculateTotals();
+    }
+
+    function validateWeekendDate() {
+      const input = document.getElementById('eventDate');
+      const alertBox = document.getElementById('weekendAlert');
+      const alertText = document.getElementById('weekendAlertText');
+      if (!input.value) return true;
+
+      const [y, m, d] = input.value.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const day = dt.getDay();
+
+      if (day !== 0 && day !== 6) {
+        const daysUntilSat = (6 - day + 7) % 7 || 7;
+        dt.setDate(dt.getDate() + daysUntilSat);
+        const snapped = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        input.value = snapped;
+        alertText.textContent = currentLang === 'en'
+          ? `LEENA & CO. is available on Weekends only (Sat & Sun). Auto-adjusted to the next Saturday (${snapped}).`
+          : `LEENA & CO. hanya tersedia pada Hujung Minggu (Sabtu & Ahad). Dilaraskan automatik ke hari Sabtu berikutnya (${snapped}).`;
+        alertBox.classList.remove('hidden');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+      renderUpcomingWeekendPills();
+      return true;
+    }
+
+    function getEvaluatedBidDiscount(introSubtotal) {
+      const budgetInput = document.getElementById('clientStatedBudget');
+      const reductionInput = document.getElementById('bidCustomTotal');
+      const capNotice = document.getElementById('bidCapNotice');
+
+      const maxTenPercentDiscount = +(introSubtotal * MAX_BID_PERCENT).toFixed(2);
+      if (reductionInput) {
+        reductionInput.max = maxTenPercentDiscount.toFixed(2);
+      }
+
+      const rawBudget = budgetInput ? budgetInput.value.trim() : '';
+      const hasStatedBudget = rawBudget !== '' && !isNaN(parseFloat(rawBudget));
+      const statedBudget = hasStatedBudget ? Math.max(0, parseFloat(rawBudget)) : null;
+
+      let requestedReduction = parseFloat(reductionInput ? reductionInput.value : '0');
+      if (isNaN(requestedReduction) || requestedReduction < 0) {
+        requestedReduction = 0;
+      }
+
+      if (introSubtotal <= MIN_PRICE_FOR_BID) {
+        if (reductionInput) {
+          reductionInput.value = '0.00';
+          reductionInput.disabled = true;
+        }
+        if (capNotice) {
+          capNotice.textContent = currentLang === 'en'
+            ? `Calculated price is RM${introSubtotal.toFixed(2)}. Budget bidding (up to 10% off) is only available for customers with a price above RM350.00 (e.g., 8 hrs = RM400.00).`
+            : `Harga terkira ialah RM${introSubtotal.toFixed(2)}. Tawar bajet (sehingga 10% diskaun) hanya tersedia untuk pelanggan dengan harga melebihi RM350.00 (cth., 8 jam = RM400.00).`;
+          capNotice.classList.remove('hidden');
+        }
+        return { discountAmount: 0, eligible: false, cappedAtTenPercent: false, statedBudget };
+      }
+
+      if (reductionInput) {
+        reductionInput.disabled = false;
+      }
+
+      const maxAllowedByBudgetGap = hasStatedBudget
+        ? Math.max(0, +(introSubtotal - statedBudget).toFixed(2))
+        : maxTenPercentDiscount;
+      const maxAllowed = Math.min(maxTenPercentDiscount, maxAllowedByBudgetGap);
+
+      let cappedAtTenPercent = false;
+      if (requestedReduction > maxTenPercentDiscount) {
+        requestedReduction = maxTenPercentDiscount;
+        cappedAtTenPercent = true;
+      }
+
+      const finalDiscount = Math.min(requestedReduction, maxAllowed);
+      if (reductionInput && document.activeElement !== reductionInput) {
+        reductionInput.value = finalDiscount.toFixed(2);
+      }
+
+      if (capNotice) {
+        if (cappedAtTenPercent) {
+          capNotice.textContent = currentLang === 'en'
+            ? `Price (RM${introSubtotal.toFixed(2)}) is above RM350.00. Bid discount is strictly capped at 10% off (max RM${maxTenPercentDiscount.toFixed(2)}).`
+            : `Harga (RM${introSubtotal.toFixed(2)}) melebihi RM350.00. Diskaun tawar bajet dihadkan maksimum 10% (maks RM${maxTenPercentDiscount.toFixed(2)}).`;
+        } else if (hasStatedBudget && statedBudget >= introSubtotal) {
+          capNotice.textContent = currentLang === 'en'
+            ? `✓ Price (RM${introSubtotal.toFixed(2)}) is above RM350.00 and already fits within your stated budget (RM${statedBudget.toFixed(2)}). You may still bid up to 10% off (max RM${maxTenPercentDiscount.toFixed(2)}) if desired.`
+            : `✓ Harga (RM${introSubtotal.toFixed(2)}) melebihi RM350.00 dan sudah menepati bajet anda (RM${statedBudget.toFixed(2)}). Anda masih boleh menawar sehingga 10% diskaun (maks RM${maxTenPercentDiscount.toFixed(2)}).`;
+        } else if (hasStatedBudget) {
+          capNotice.textContent = currentLang === 'en'
+            ? `✓ Price (RM${introSubtotal.toFixed(2)}) is above RM350.00. Max 10% bid cap is RM${maxTenPercentDiscount.toFixed(2)} (gap to budget RM${statedBudget.toFixed(2)}: RM${maxAllowedByBudgetGap.toFixed(2)}). Active bid: -RM${finalDiscount.toFixed(2)}.`
+            : `✓ Harga (RM${introSubtotal.toFixed(2)}) melebihi RM350.00. Had maks 10% ialah RM${maxTenPercentDiscount.toFixed(2)} (beza ke bajet RM${statedBudget.toFixed(2)}: RM${maxAllowedByBudgetGap.toFixed(2)}). Bid aktif: -RM${finalDiscount.toFixed(2)}.`;
+        } else {
+          capNotice.textContent = currentLang === 'en'
+            ? `✓ Price (RM${introSubtotal.toFixed(2)}) is above RM350.00! You can bid up to 10% off (max -RM${maxTenPercentDiscount.toFixed(2)}).`
+            : `✓ Harga (RM${introSubtotal.toFixed(2)}) melebihi RM350.00! Anda boleh menawar sehingga 10% diskaun (maks -RM${maxTenPercentDiscount.toFixed(2)}).`;
+        }
+        capNotice.classList.remove('hidden');
+      }
+
+      return { discountAmount: finalDiscount, eligible: true, cappedAtTenPercent, statedBudget };
+    }
+
+    function recalculateTotals() {
+      const service = getActiveService();
+      const startMins = parseInt(document.getElementById('startTime').value, 10) || service.minStartMins;
+      const duration = parseFloat(document.getElementById('durationHours').value) || 4.0;
+      const endMins = startMins + duration * 60;
+      const startStr = formatMinutesToHHMM(startMins);
+      const endStr = endMins >= 1440 ? '23:59' : formatMinutesToHHMM(endMins);
+
+      const dateVal = document.getElementById('eventDate').value || '2026-12-19';
+      const [y, m, d] = dateVal.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const dayNamesBm = ['Aha', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const dayLabel = currentLang === 'en' ? dayNamesEn[dt.getDay()] : dayNamesBm[dt.getDay()];
+      const scheduleSummary = `${dayLabel}, ${d} ${monthNames[dt.getMonth()]} ${y} • ${startStr}–${endStr} (${duration.toFixed(1)}h)`;
+
+      document.getElementById('timeWindowDisplay').textContent = scheduleSummary;
+
+      const roleTitle = currentLang === 'en' ? service.enTitle : service.bmTitle;
+      const normalSubtotal = NORMAL_RATE * duration;
+      const introSubtotal = INTRO_RATE * duration;
+
+      const bidEval = getEvaluatedBidDiscount(introSubtotal);
+      const discountAmount = bidEval.discountAmount;
+      const finalTotal = Math.max(0, introSubtotal - discountAmount);
+
+      document.getElementById('bidPercentBadge').textContent = discountAmount > 0
+        ? (currentLang === 'en' ? `-RM${discountAmount.toFixed(2)} Bid (Max 10%)` : `-RM${discountAmount.toFixed(2)} Bid (Maks 10%)`)
+        : (currentLang === 'en' ? 'No Bid (RM0.00 Off)' : 'Tiada Bid (RM0.00)');
+
+      const locInfo = evaluateKlangValleyStatus();
+      const locationDisplay = `${locInfo.district}, ${locInfo.state}${locInfo.postcode ? ' (' + locInfo.postcode + ')' : ''}`;
+      let transportText = '';
+      if (locInfo.isKlangValley) {
+        transportText = currentLang === 'en' ? 'FREE (Klang Valley • RM0)' : 'PERCUMA (Lembah Klang • RM0)';
+      } else if (locInfo.state === 'Selangor') {
+        transportText = currentLang === 'en' ? 'RM0.80/km or toll/fuel claim' : 'RM0.80/km atau tuntutan tol/minyak';
+      } else {
+        transportText = currentLang === 'en' ? 'Outstation travel/lodging (2M+ notice)' : 'Perjalanan/penginapan outstation (2B+)';
+      }
+
+      const depositAmount = finalTotal * 0.30;
+      const balanceAmount = finalTotal - depositAmount;
+
+      document.getElementById('sumRolesVal').textContent = roleTitle;
+      document.getElementById('sumScheduleVal').textContent = scheduleSummary;
+      document.getElementById('sumLocationVal').textContent = locationDisplay;
+      document.getElementById('sumNormalRateVal').textContent = `RM${normalSubtotal.toFixed(2)}`;
+      document.getElementById('sumIntroRateVal').textContent = `RM${introSubtotal.toFixed(2)}`;
+      document.getElementById('sumBidDiscountVal').textContent = `- RM${discountAmount.toFixed(2)} (Max 10% > RM350)`;
+      document.getElementById('sumTransportVal').textContent = transportText;
+      document.getElementById('sumTotalVal').textContent = `RM${finalTotal.toFixed(2)}`;
+      document.getElementById('sumDepoVal').textContent = `RM${depositAmount.toFixed(2)}`;
+      document.getElementById('sumBalanceVal').textContent = `RM${balanceAmount.toFixed(2)}`;
+    }
+
+    function handleCustomBudgetInput() {
+      const reductionInput = document.getElementById('bidCustomTotal');
+      const capNotice = document.getElementById('bidCapNotice');
+      const duration = parseFloat(document.getElementById('durationHours').value) || 4.0;
+      const introSubtotal = INTRO_RATE * duration;
+      const maxTenPercentDiscount = +(introSubtotal * MAX_BID_PERCENT).toFixed(2);
+
+      let val = parseFloat(reductionInput.value);
+      if (isNaN(val) || val < 0) val = 0;
+
+      if (introSubtotal <= MIN_PRICE_FOR_BID) {
+        val = 0;
+        reductionInput.value = '0.00';
+      } else if (val > maxTenPercentDiscount) {
+        val = maxTenPercentDiscount;
+        reductionInput.value = maxTenPercentDiscount.toFixed(2);
+      } else {
+        reductionInput.value = val.toFixed(2);
+      }
+
+      recalculateTotals();
+
+      if (capNotice && introSubtotal > MIN_PRICE_FOR_BID && val >= maxTenPercentDiscount) {
+        capNotice.textContent = currentLang === 'en'
+          ? `Client budget bid is strictly capped at 10% off (max RM${maxTenPercentDiscount.toFixed(2)}).`
+          : `Tawar bajet klien dihadkan maksimum 10% diskaun (maks RM${maxTenPercentDiscount.toFixed(2)}).`;
+        capNotice.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. DIGITAL SIGNATURE PAD
+    // =========================================================================
+    function initSignaturePad() {
+      const canvas = document.getElementById('signatureCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * ratio;
+        canvas.height = rect.height * ratio;
+        ctx.scale(ratio, ratio);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, rect.width, rect.height);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', () => {
+        if (!hasSigned) resizeCanvas();
+      });
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        isDrawing = true;
+        const { x, y } = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        const { x, y } = getCoords(e);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        if (!hasSigned) {
+          hasSigned = true;
+          updateSignatureStatus();
+        }
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', draw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function clearSignaturePad() {
+      const canvas = document.getElementById('signatureCanvas');
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, rect.width, rect.height);
+      hasSigned = false;
+      updateSignatureStatus();
+    }
+
+    function updateSignatureStatus() {
+      const statusEl = document.getElementById('sigStatusText');
+      if (hasSigned) {
+        statusEl.textContent = i18n[currentLang].sigStatusSigned;
+        statusEl.className = 'text-xs font-bold text-burgundy';
+      } else {
+        statusEl.textContent = i18n[currentLang].sigStatusEmpty;
+        statusEl.className = 'text-xs font-semibold text-olive';
+      }
+    }
+
+    // =========================================================================
+    // 6. LANGUAGE SWITCHER, SETTLEMENT TRACKER & QUOTATION/INVOICE MODAL
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      const btnEN = document.getElementById('btnLangEN');
+      const btnBM = document.getElementById('btnLangBM');
+
+      if (lang === 'en') {
+        btnEN.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-pinkbrand-blush text-burgundy shadow';
+        btnBM.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-pinkbrand-blush hover:text-white';
+      } else {
+        btnBM.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-pinkbrand-blush text-burgundy shadow';
+        btnEN.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-pinkbrand-blush hover:text-white';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      renderHeroVideoScene();
+      updateHeroPlayUi(Boolean(heroReelTimer));
+      renderServices();
+      renderServiceCheckboxes();
+      renderUpcomingWeekendPills();
+      renderSettlementList();
+      populateStartTimes(false);
+      populateDurations();
+      updateSignatureStatus();
+      recalculateTotals();
+    }
+
+    function renderSettlementList() {
+      const container = document.getElementById('settlementList');
+      container.innerHTML = settlementRecords.map((rec, idx) => {
+        const isCancelled = rec.status.includes('CANCELLED');
+        const isSettled = rec.balancePaid && !isCancelled;
+        const badgeClass = isCancelled
+          ? 'bg-burgundy text-pinkbrand-blush'
+          : isSettled
+          ? 'bg-olive text-pinkbrand-blush'
+          : 'bg-pinkbrand-blush text-burgundy';
+
+        const roleLabel = currentLang === 'en' ? rec.roleEn : rec.roleBm;
+        const depoAmt = (rec.total * 0.30).toFixed(2);
+        const balAmt = (rec.total * 0.70).toFixed(2);
+
+        return `
+          <div class="bg-cream-card rounded-3xl p-5 border ${isCancelled ? 'border-burgundy' : 'border-cream-border'} editorial-shadow flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-bold text-olive">${rec.ref}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${rec.status}</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-pinkbrand-rose">${rec.client}</h4>
+              <p class="text-xs font-semibold text-pinkbrand-deep">${roleLabel} (1/Client) • ${rec.date} (${rec.window})</p>
+              <div class="text-xs bg-cream rounded-xl p-3 border border-cream-border space-y-1">
+                <p class="flex justify-between"><span>Total Agreed:</span><strong>RM${rec.total.toFixed(2)}</strong></p>
+                <p class="flex justify-between"><span>30% Deposit:</span><strong class="text-olive">RM${depoAmt} (${rec.depoPaid ? 'Paid' : 'Pending'})</strong></p>
+                <p class="flex justify-between"><span>70% Balance:</span><strong class="${rec.balancePaid ? 'text-olive' : 'text-burgundy'}">RM${balAmt} (${rec.balancePaid ? 'Settled' : 'Unsettled'})</strong></p>
+              </div>
+            </div>
+
+            <div>
+              ${
+                isCancelled
+                  ? `<p class="text-xs font-bold text-burgundy text-center py-2 bg-pinkbrand-blush/30 rounded-xl">Attendance Auto-Cancelled (Unsettled on Event Date)</p>`
+                  : isSettled
+                  ? `<p class="text-xs font-bold text-olive text-center py-2 bg-olive/10 rounded-xl">✓ Full Settlement Verified — Attendance Active</p>`
+                  : `<button type="button" onclick="markBalanceSettled(${idx})"
+                      class="w-full py-2.5 px-4 rounded-xl bg-burgundy hover:bg-burgundy-light text-pinkbrand-blush text-xs font-bold transition">
+                      ${currentLang === 'en' ? 'Mark 70% Balance Settled' : 'Tandakan Baki 70% Dijelaskan'}
+                    </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markBalanceSettled(index) {
+      settlementRecords[index].balancePaid = true;
+      settlementRecords[index].status = 'FULLY SETTLED • CONFIRMED';
+      renderSettlementList();
+    }
+
+    function simulateEventDateCheck() {
+      settlementRecords = settlementRecords.map(rec => {
+        if (!rec.balancePaid) {
+          return { ...rec, status: 'CANCELLED • UNSETTLED ON EVENT DATE' };
+        }
+        return rec;
+      });
+      renderSettlementList();
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    function downloadOrPrintInvoice() {
+      window.print();
+    }
+
+    function copyWhatsappMessage() {
+      const textarea = document.getElementById('waMessagePreview');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyBtnLabel').textContent = currentLang === 'en' ? '✓ Copied!' : '✓ Disalin!';
+        setTimeout(() => {
+          document.getElementById('copyBtnLabel').textContent = i18n[currentLang].copyWaBtn;
+        }, 2000);
+      } catch (err) {
+        // Fallback
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById('formErrorBox');
+      errBox.classList.add('hidden');
+
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientWhatsapp = document.getElementById('clientWhatsapp').value.trim();
+      const eventType = document.getElementById('eventType').value.trim();
+      const eventVenue = document.getElementById('eventVenue').value.trim();
+      const locInfo = evaluateKlangValleyStatus();
+      const accepted = document.getElementById('acceptTerms').checked;
+
+      if (!clientName || !clientWhatsapp || !eventVenue || !eventType || locInfo.postcode.length !== 5) {
+        errBox.textContent = currentLang === 'en'
+          ? 'Please fill in Full Name/Company, WhatsApp Number, Event Category, Venue Name, and a valid 5-digit Postcode.'
+          : 'Sila lengkapkan Nama Penuh/Syarikat, Nombor WhatsApp, Kategori Acara, Nama Lokasi, dan Poskod 5-digit yang sah.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!checkOutsideSelangorAdvanceNotice()) {
+        errBox.textContent = currentLang === 'en'
+          ? 'Bookings outside Selangor require at least 2 months advance booking (earliest date from 13 Dec 2026 is 13 Feb 2027).'
+          : 'Tempahan di luar Selangor memerlukan sekurang-kurangnya 2 bulan tempahan awal (tarikh paling awal dari 13 Dis 2026 ialah 13 Feb 2027).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (selectedServiceId === 'day_pa' && /wedding|nikah|kahwin|pengantin|bersanding/i.test(eventType)) {
+        errBox.textContent = currentLang === 'en'
+          ? 'Day-Personal Assistant is strictly for corporate & executive use (not for wedding days). Please select Bride Assistant, Emcee, or Floor Manager for weddings.'
+          : 'Pembantu Peribadi Harian dikhususkan untuk kegunaan korporat & eksekutif sahaja (bukan untuk hari perkahwinan). Sila pilih Pembantu Pengantin, Emcee, atau Pengurus Lantai untuk majlis perkahwinan.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!accepted) {
+        errBox.textContent = currentLang === 'en'
+          ? 'Please tick the checkbox to accept the LEENA & CO. Bilingual Terms & Conditions.'
+          : 'Sila tandakan kotak persetujuan Terma & Syarat Dwibahasa LEENA & CO.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!hasSigned) {
+        errBox.textContent = currentLang === 'en'
+          ? 'Please provide your signature on the signature pad before submitting.'
+          : 'Sila turunkan tandatangan anda pada pad tandatangan sebelum menghantar.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const service = getActiveService();
+      const refCode = `LEENACO-${Math.floor(100000 + Math.random() * 900000)}`;
+      const eventDateStr = document.getElementById('eventDate').value;
+      const duration = parseFloat(document.getElementById('durationHours').value) || 4.0;
+      const normalSubtotal = NORMAL_RATE * duration;
+      const introSubtotal = INTRO_RATE * duration;
+      const bidEval = getEvaluatedBidDiscount(introSubtotal);
+      const discountAmount = bidEval.discountAmount;
+
+      const rolesText = `${document.getElementById('sumRolesVal').textContent} (1 Service/Client)`;
+      const scheduleText = document.getElementById('sumScheduleVal').textContent;
+      const fullVenueArea = `${eventVenue}, ${locInfo.postcode} ${locInfo.district}, ${locInfo.state}`;
+      const transportText = document.getElementById('sumTransportVal').textContent;
+      const totalText = document.getElementById('sumTotalVal').textContent;
+      const totalNumeric = parseFloat(totalText.replace('RM', '')) || 200;
+      const depoText = document.getElementById('sumDepoVal').textContent;
+      const balText = document.getElementById('sumBalanceVal').textContent;
+      const issuedAt = new Date().toLocaleDateString(currentLang === 'en' ? 'en-MY' : 'ms-MY', {
+        year: 'numeric', month: 'short', day: 'numeric'
+      });
+
+      settlementRecords.unshift({
+        ref: refCode,
+        client: `${clientName} (${clientWhatsapp})`,
+        roleEn: service.enTitle,
+        roleBm: service.bmTitle,
+        date: eventDateStr,
+        window: scheduleText.split('• ')[1] || '4.0h',
+        total: totalNumeric,
+        depoPaid: true,
+        balancePaid: false,
+        status: 'DEPOSIT PAID • BALANCE DUE'
+      });
+      renderSettlementList();
+
+      const sigDataUrl = document.getElementById('signatureCanvas').toDataURL('image/png');
+      document.getElementById('recIssueDate').textContent = currentLang === 'en' ? `Issued: ${issuedAt}` : `Dikeluarkan: ${issuedAt}`;
+      document.getElementById('recRefCode').textContent = `QUOTATION & INVOICE NO: ${refCode}`;
+      document.getElementById('recClientVal').textContent = `${clientName} (${clientWhatsapp})`;
+      document.getElementById('recEventVal').textContent = eventType;
+      document.getElementById('recWhereVal').textContent = fullVenueArea;
+      document.getElementById('recTransportVal').textContent = transportText;
+      document.getElementById('recRolesVal').textContent = rolesText;
+      document.getElementById('recWhenVal').textContent = scheduleText;
+      document.getElementById('recBalanceDueVal').textContent = currentLang === 'en' ? `Before ${eventDateStr}` : `Sebelum ${eventDateStr}`;
+      document.getElementById('recAutoCancelVal').textContent = currentLang === 'en'
+        ? 'Unsettled on event date = auto-cancelled'
+        : 'Tidak jelas pada tarikh acara = batal automatik';
+
+      document.getElementById('invNormalRowLabel').textContent = currentLang === 'en'
+        ? `Normal Rate Subtotal (${duration.toFixed(1)}h × NP RM100/hr)`
+        : `Subjumlah Harga Biasa (${duration.toFixed(1)}j × NP RM100/jam)`;
+      document.getElementById('invNormalRowVal').textContent = `RM${normalSubtotal.toFixed(2)}`;
+
+      document.getElementById('invPromoRowLabel').textContent = currentLang === 'en'
+        ? `Introductory Promo Subtotal (${duration.toFixed(1)}h × RM50/hr • Promo due will be told)`
+        : `Subjumlah Harga Pengenalan (${duration.toFixed(1)}j × RM50/jam • Tempoh promo akan dimaklumkan)`;
+      document.getElementById('invPromoRowVal').textContent = `RM${introSubtotal.toFixed(2)}`;
+
+      document.getElementById('invBidRowLabel').textContent = currentLang === 'en'
+        ? 'Client Budget Bid Reduction (Up to 10% Off • Price > RM350)'
+        : 'Pengurangan Tawar Bajet Klien (Sehingga 10% • Harga > RM350)';
+      document.getElementById('invBidRowVal').textContent = `- RM${discountAmount.toFixed(2)}`;
+
+      document.getElementById('invTransportRowLabel').textContent = currentLang === 'en'
+        ? `Transportation (${locInfo.district}, ${locInfo.state})`
+        : `Pengangkutan (${locInfo.district}, ${locInfo.state})`;
+      document.getElementById('invTransportRowVal').textContent = transportText;
+
+      document.getElementById('recTotalVal').textContent = totalText;
+      document.getElementById('recDepoVal').textContent = depoText;
+      document.getElementById('recBalVal').textContent = balText;
+      document.getElementById('recSigImg').src = sigDataUrl;
+      document.getElementById('recSigMeta').textContent = `Signed by ${clientName} • Ref: ${refCode} • Kita Jaga Kita`;
+
+      const waText = currentLang === 'en'
+        ? `Assalamualaikum / Hi LEENA & CO. (60126481206)! ✨\n\n📄 OFFICIAL QUOTATION & INVOICE: ${refCode}\n📅 Issue Date: ${issuedAt}\n\n👤 CLIENT & EVENT DETAILS\n• Client: ${clientName} (${clientWhatsapp})\n• Event Category: ${eventType}\n• Chosen Service: ${rolesText}\n• Weekend Slot: ${scheduleText}\n• Venue: ${fullVenueArea}\n• Transport: ${transportText}\n\n💰 QUOTATION & INVOICE BREAKDOWN\n• Normal Rate (NP RM100/hr): RM${normalSubtotal.toFixed(2)} (Slashed to RM50/hr Promo: RM${introSubtotal.toFixed(2)} • Promo due will be told)\n• Budget Bid Reduction (Up to 10% Off • Price > RM350): -RM${discountAmount.toFixed(2)}\n• Total Agreed Amount: ${totalText}\n• 30% Deposit Due Now: ${depoText}\n• 70% Balance Due Before ${eventDateStr}: ${balText}\n\n✍️ SIGNED TERMS & CONDITIONS (T&C) SUMMARY\n• Strictly 1 service/role per client & event (Day-PA corporate/executive only, not wedding days).\n• Weekends only; outside Selangor requires 2 months advance booking.\n• 30% deposit locks slot; 70% balance must be cleared before ${eventDateStr} (unsettled on event date automatically cancels attendance).\n• Deposit refund/rescheduling & newcomer portfolio integrity ("Kita Jaga Kita") accepted and signed by ${clientName}.`
+        : `Assalamualaikum / Hai LEENA & CO. (60126481206)! ✨\n\n📄 SEBUT HARGA & INVOIS RASMI: ${refCode}\n📅 Tarikh Dikeluarkan: ${issuedAt}\n\n👤 BUTIRAN KLIEN & ACARA\n• Klien: ${clientName} (${clientWhatsapp})\n• Kategori Acara: ${eventType}\n• Servis Dipilih: ${rolesText}\n• Slot Hujung Minggu: ${scheduleText}\n• Lokasi: ${fullVenueArea}\n• Pengangkutan: ${transportText}\n\n💰 PECAHAN SEBUT HARGA & INVOIS\n• Harga Biasa (NP RM100/jam): RM${normalSubtotal.toFixed(2)} (Promo RM50/jam: RM${introSubtotal.toFixed(2)} • Tempoh promo akan dimaklumkan)\n• Pengurangan Tawar Bajet (Sehingga 10% • Harga > RM350): -RM${discountAmount.toFixed(2)}\n• Jumlah Dipersetujui: ${totalText}\n• Deposit 30% Perlu Dibayar Sekarang: ${depoText}\n• Baki 70% Sebelum ${eventDateStr}: ${balText}\n\n✍️ RINGKASAN TERMA & SYARAT (T&S) DITANDATANGANI\n• Hanya 1 servis/peranan bagi setiap klien & acara (Day-PA khusus korporat/eksekutif, bukan hari perkahwinan).\n• Hujung minggu sahaja; luar Selangor perlu tempahan awal 2 bulan.\n• Deposit 30% mengunci slot; baki 70% wajib jelas sebelum ${eventDateStr} (tidak jelas pada tarikh acara dibatalkan automatik).\n• Pemulangan deposit/penjadualan semula & integriti portfolio ("Kita Jaga Kita") diterima dan ditandatangani oleh ${clientName}.`;
+
+      document.getElementById('waMessagePreview').value = waText;
+      document.getElementById('waDirectLink').href = `https://wa.me/60126481206?text=${encodeURIComponent(waText)}`;
+      document.getElementById('receiptModal').classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // 7. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('eventDate').value = '2026-12-19';
+      populateStates();
+      populateStartTimes(false);
+      populateDurations();
+      renderHeroVideoScene();
+      updateHeroPlayUi(false);
+      renderServices();
+      renderServiceCheckboxes();
+      renderUpcomingWeekendPills();
+      renderSettlementList();
+      initSignaturePad();
+      recalculateTotals();
+
+      document.getElementById('eventDate').addEventListener('change', () => {
+        validateWeekendDate();
+        checkOutsideSelangorAdvanceNotice();
+        recalculateTotals();
+      });
+      document.getElementById('startTime').addEventListener('change', () => {
+        populateDurations();
+        recalculateTotals();
+      });
+      document.getElementById('durationHours').addEventListener('change', () => {
+        recalculateTotals();
+      });
+      document.getElementById('venueState').addEventListener('change', () => {
+        populateDistricts(true);
+        recalculateTotals();
+      });
+      document.getElementById('venueDistrict').addEventListener('change', () => {
+        evaluateKlangValleyStatus();
+        recalculateTotals();
+      });
+      document.getElementById('venuePostcode').addEventListener('input', () => {
+        evaluateKlangValleyStatus();
+        recalculateTotals();
+      });
+      document.getElementById('clientStatedBudget').addEventListener('input', () => {
+        recalculateTotals();
+      });
+      document.getElementById('bidCustomTotal').addEventListener('input', handleCustomBudgetInput);
+      document.getElementById('bidCustomTotal').addEventListener('change', handleCustomBudgetInput);
+    });
+  </script>
+</body>
+</html>
